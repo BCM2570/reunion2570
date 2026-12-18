@@ -169,9 +169,6 @@
             <span class="inline-flex items-center bg-forest-pale text-forest-dark text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
               วันเสาร์ที่ 23 มกราคม 2570
             </span>
-            <span class="inline-flex items-center bg-reunion-goldSoft text-amber-900 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
-              ค่าลงทะเบียนเข้าร่วมงาน 700 บาท
-            </span>
           </div>
           <div class="space-y-2 pt-1 text-xs sm:text-sm text-gray-800">
             <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed">
@@ -180,8 +177,11 @@
             <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed">
               2) 13.30-15.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา
             </div>
-            <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed">
-              3) 17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา
+            <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed flex flex-wrap items-center gap-2">
+              <span>3) 17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา</span>
+              <span class="inline-flex items-center bg-reunion-goldSoft text-amber-900 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl border border-reunion-goldBorder">
+                ค่าลงทะเบียนเข้าร่วมงาน 700 บาท
+              </span>
             </div>
           </div>
         </div>
@@ -236,7 +236,7 @@
 
           <div class="space-y-2">
             <label class="block text-sm font-semibold text-gray-800">
-              ช่วงเวลาที่เข้าร่วมงาน (เลือกได้หลายช่วง) <span class="text-red-600">*</span>
+              ช่วงเวลาที่เข้าร่วมงาน (เลือกได้หลายช่วง) <span class="text-red-600">*</span> <span class="ml-1.5 inline-block text-xs font-bold text-amber-900 bg-reunion-goldSoft border border-reunion-goldBorder px-2.5 py-0.5 rounded-full">เฉพาะช่วง 3 (17.00-21.30 น.) ต้องโอนค่าลงทะเบียน 700 บาท</span>
             </label>
             <div class="space-y-2.5">
               <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
@@ -278,7 +278,7 @@
         <div class="space-y-2.5">
           <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 2: ค่าลงทะเบียนและบริจาคถวายภัตตาหาร</h2>
           <div class="rounded-2xl bg-reunion-goldSoft border border-reunion-goldBorder px-4 py-3 text-amber-950 font-semibold text-xs sm:text-sm leading-relaxed">
-            ค่าลงทะเบียน 700 บาท และร่วมบริจาคถวายภัตตาหาร ณ อาคารหอฉัน ชั้น 2 มจร. ตามศรัทธา
+            บังคับโอนเฉพาะผู้ที่เลือกเข้าร่วมงานกลางคืน (ช่วง 3: 17.00-21.30 น.) ค่าลงทะเบียน 700 บาท และร่วมบริจาคถวายภัตตาหาร ณ อาคารหอฉัน ชั้น 2 มจร. ตามศรัทธา
           </div>
         </div>
 
@@ -730,6 +730,16 @@
       // Configuration constants
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzf0yTTXRGgvxXLkoe-wGLOu9GB9q8WMqYgS74IlOzKWHL9ssKc2_TAPWxvDbaUJa1N/exec";
       const BASE_FEE = 700;
+      const EVENING_SESSION_VALUE = "17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา";
+
+      function isEveningSessionSelected() {
+        return Array.from(document.querySelectorAll('input[name="session"]:checked'))
+          .some((el) => el.value === EVENING_SESSION_VALUE || el.value.indexOf("17.00-21.30") !== -1);
+      }
+
+      function getCurrentBaseFee() {
+        return isEveningSessionSelected() ? BASE_FEE : 0;
+      }
 
       // State
       let recordsCache = [];
@@ -883,9 +893,12 @@
 
       function updateFeeSummary() {
         const donation = getMealDonationAmount();
-        const total = BASE_FEE + donation;
-        $("totalBreakdown").textContent =
-          "ค่าลงทะเบียน " + BASE_FEE.toLocaleString("th-TH") + " บาท + บริจาคภัตตาหาร " + donation.toLocaleString("th-TH") + " บาท";
+        const hasEvening = isEveningSessionSelected();
+        const baseFee = hasEvening ? BASE_FEE : 0;
+        const total = baseFee + donation;
+        $("totalBreakdown").textContent = hasEvening
+          ? "ค่าลงทะเบียน (งานกลางคืน) " + baseFee.toLocaleString("th-TH") + " บาท + บริจาคภัตตาหาร " + donation.toLocaleString("th-TH") + " บาท"
+          : "ไม่เข้าร่วมงานกลางคืน (ไม่ต้องโอนค่าลงทะเบียน 700 บาท) + บริจาคภัตตาหาร " + donation.toLocaleString("th-TH") + " บาท";
         $("totalAmount").textContent = total.toLocaleString("th-TH") + " บาท";
         updateDonationWarning();
       }
@@ -921,37 +934,43 @@
 
       function validateStep2() {
         const regFeeStatus = document.querySelector('input[name="regFeeStatus"]:checked')?.value || "";
+        const hasEvening = isEveningSessionSelected();
+        const donation = getMealDonationAmount();
+        const hasAnyTransferInput = Boolean($("transferDate").value || $("transferTime").value || $("transferLast4").value.trim() || selectedSlipBase64);
+        const requiresPayment = hasEvening || regFeeStatus !== "" || donation > 0 || hasAnyTransferInput;
         const errEl = $("step2Error");
 
-        if (!regFeeStatus) {
-          errEl.textContent = "กรุณาเลือก “สถานะการโอนค่าลงทะเบียนเข้าร่วมงาน 700 บาท” (โอนแล้ว หรือ โอนพร้อมเงินบริจาค) ก่อนดำเนินการต่อครับ";
+        if (hasEvening && !regFeeStatus) {
+          errEl.textContent = "ผู้ที่เลือกเข้าร่วมงานกลางคืน (ช่วง 3: 17.00-21.30 น.) จำเป็นต้องเลือก “สถานะการโอนค่าลงทะเบียน 700 บาท” (โอนแล้ว หรือ โอนพร้อมเงินบริจาค) ก่อนดำเนินการต่อครับ";
           errEl.classList.remove("hidden");
           return false;
         }
 
-        if (isDonationChoiceYes() && getMealDonationAmount() <= 0) {
+        if (isDonationChoiceYes() && donation <= 0) {
           errEl.textContent = "คุณเลือก “ร่วมบริจาคตามศรัทธา” กรุณาระบุยอดเงินบริจาคมากกว่า 0 บาท หรือเปลี่ยนเป็น “ไม่ร่วมบริจาค” ครับ";
           errEl.classList.remove("hidden");
           updateDonationWarning();
           return false;
         }
 
-        if (regFeeStatus === "โอนพร้อมเงินบริจาค" && getMealDonationAmount() <= 0) {
+        if (regFeeStatus === "โอนพร้อมเงินบริจาค" && donation <= 0) {
           errEl.textContent = "คุณเลือก “โอนพร้อมเงินบริจาค” กรุณาเลือก “ร่วมบริจาคตามศรัทธา” และระบุยอดเงินครับ";
           errEl.classList.remove("hidden");
           return false;
         }
 
-        if (!$("transferDate").value || !$("transferTime").value) {
-          errEl.textContent = "กรุณาเลือก วันที่โอน และ เวลาที่โอน ตามสลิปครับ";
-          errEl.classList.remove("hidden");
-          return false;
-        }
+        if (requiresPayment) {
+          if (!$("transferDate").value || !$("transferTime").value) {
+            errEl.textContent = "กรุณาเลือก วันที่โอน และ เวลาที่โอน ตามสลิปครับ";
+            errEl.classList.remove("hidden");
+            return false;
+          }
 
-        if (!/^\d{4}$/.test($("transferLast4").value.trim())) {
-          errEl.textContent = "กรุณากรอกเลข 4 ตัวท้ายบัญชีที่โอนมา เป็นตัวเลข 4 หลักครับ";
-          errEl.classList.remove("hidden");
-          return false;
+          if (!/^\d{4}$/.test($("transferLast4").value.trim())) {
+            errEl.textContent = "กรุณากรอกเลข 4 ตัวท้ายบัญชีที่โอนมา เป็นตัวเลข 4 หลักครับ";
+            errEl.classList.remove("hidden");
+            return false;
+          }
         }
 
         errEl.classList.add("hidden");
@@ -992,7 +1011,7 @@
           lineId: $("lineId").value.trim() || "-",
           sessions: sessions,
           foodAllergy: $("foodAllergy").value.trim() || "-",
-          regFeeStatus: document.querySelector('input[name="regFeeStatus"]:checked')?.value || "",
+          regFeeStatus: document.querySelector('input[name="regFeeStatus"]:checked')?.value || (isEveningSessionSelected() ? "" : "ยกเว้น (ไม่ร่วมงานกลางคืน)"),
           transferInfo: getTransferText() || "-",
           transferDate: tp.date || "-",
           transferTime: tp.time || "-",
@@ -1009,7 +1028,8 @@
       function updatePreReviewBox() {
         const p = buildPayload();
         const donationNum = Number(p.mealDonation || 0) || 0;
-        const totalNum = BASE_FEE + donationNum;
+        const baseFeeNum = isEveningSessionSelected() ? BASE_FEE : 0;
+        const totalNum = baseFeeNum + donationNum;
 
         $("revName").textContent = p.fullName || "-";
         $("revCohort").textContent = p.cohort || "-";
@@ -1018,7 +1038,7 @@
         $("revAllergy").textContent = p.foodAllergy || "-";
         $("revPayment").textContent =
           (p.regFeeStatus || "-") +
-          " (รวม " + totalNum.toLocaleString("th-TH") + " บาท: ค่าลงทะเบียน 700 บาท + บริจาคภัตตาหาร " + donationNum.toLocaleString("th-TH") + " บาท)" +
+          " (รวม " + totalNum.toLocaleString("th-TH") + " บาท: ค่าลงทะเบียน " + baseFeeNum.toLocaleString("th-TH") + " บาท + บริจาคภัตตาหาร " + donationNum.toLocaleString("th-TH") + " บาท)" +
           (p.transferInfo && p.transferInfo !== "-" ? " • ข้อมูลโอน: " + p.transferInfo : "");
         $("revItemDonation").textContent = p.itemDonation || "-";
         $("revSlip").textContent = selectedSlipName ? "แนบแล้ว (" + selectedSlipName + ")" : "ไม่ได้แนบ";
@@ -1181,7 +1201,8 @@
         $("statTotalCount").textContent = filtered.length.toLocaleString("th-TH");
 
         const regSum = filtered.reduce((sum, item) => {
-          if (item.regFeeStatus.indexOf("โอนแล้ว") !== -1 || item.regFeeStatus.indexOf("โอนพร้อม") !== -1) {
+          const hasEveningRow = String(item.sessions || "").indexOf("17.00-21.30") !== -1;
+          if (hasEveningRow && (item.regFeeStatus.indexOf("โอนแล้ว") !== -1 || item.regFeeStatus.indexOf("โอนพร้อม") !== -1)) {
             return sum + BASE_FEE;
           }
           return sum;
@@ -1407,7 +1428,7 @@
         });
 
         $("toStep2").addEventListener("click", () => {
-          if (validateStep1()) goToStep(2);
+          if (validateStep1()) { updateFeeSummary(); goToStep(2); }
         });
         $("backToStep1").addEventListener("click", () => goToStep(1));
         $("toStep3").addEventListener("click", () => {
