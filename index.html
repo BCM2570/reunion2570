@@ -277,7 +277,11 @@
       <section id="step2" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-[#d9e2dc] space-y-5">
         <div class="space-y-2.5">
           <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 2: ค่าลงทะเบียนและบริจาคถวายภัตตาหาร</h2>
-          <div class="rounded-2xl bg-reunion-goldSoft border border-reunion-goldBorder px-4 py-3 text-amber-950 font-semibold text-xs sm:text-sm leading-relaxed">
+          <div id="eveningExemptNotice" class="hidden rounded-2xl bg-forest-soft border-2 border-forest-dark px-4 py-3.5 text-forest-dark text-xs sm:text-sm leading-relaxed space-y-1">
+            <div class="font-display font-bold text-sm sm:text-base">คุณไม่ได้เลือกเข้าร่วมงานกลางคืน (ช่วง 3: 17.00-21.30 น.) — ไม่ต้องโอนค่าลงทะเบียน 700 บาท</div>
+            <div>หากไม่ประสงค์บริจาคถวายภัตตาหาร สามารถข้ามไป <strong>“ขั้นตอนที่ 3: ร่วมบริจาคสิ่งของ”</strong> ได้เลยครับ หรือหากต้องการร่วมบริจาคตามศรัทธา ให้เลือก “ร่วมบริจาคตามศรัทธา” และกรอกข้อมูลการโอนด้านล่าง</div>
+          </div>
+          <div id="eveningRequiredNotice" class="rounded-2xl bg-reunion-goldSoft border border-reunion-goldBorder px-4 py-3 text-amber-950 font-semibold text-xs sm:text-sm leading-relaxed">
             บังคับโอนเฉพาะผู้ที่เลือกเข้าร่วมงานกลางคืน (ช่วง 3: 17.00-21.30 น.) ค่าลงทะเบียน 700 บาท และร่วมบริจาคถวายภัตตาหาร ณ อาคารหอฉัน ชั้น 2 มจร. ตามศรัทธา
           </div>
         </div>
@@ -300,11 +304,11 @@
           </button>
         </div>
 
-        <!-- Mandatory Registration Fee Status (no pre-selected option) -->
-        <div class="space-y-2">
+        <!-- Mandatory Registration Fee Status (only required for evening session) -->
+        <div id="regFeeStatusSection" class="space-y-2">
           <label class="block text-sm font-semibold text-gray-800">
-            สถานะการโอนค่าลงทะเบียนเข้าร่วมงาน 700 บาท <span class="text-red-600">*</span>
-            <span class="ml-1.5 inline-block text-xs font-bold text-forest-dark bg-forest-soft border border-emerald-200 px-2.5 py-0.5 rounded-full">
+            สถานะการโอนค่าลงทะเบียนเข้าร่วมงาน 700 บาท <span id="regFeeReqStar" class="text-red-600">*</span>
+            <span id="regFeePill" class="ml-1.5 inline-block text-xs font-bold text-forest-dark bg-forest-soft border border-emerald-200 px-2.5 py-0.5 rounded-full">
               กรุณาเลือก 1 ตัวเลือก
             </span>
           </label>
@@ -359,8 +363,8 @@
           </div>
         </div>
 
-        <div class="space-y-2">
-          <div class="text-sm font-semibold text-gray-800">ข้อมูลการโอนเงิน (ดูจากสลิป) <span class="text-red-600">*</span></div>
+        <div id="transferDetailsSection" class="space-y-2">
+          <div class="text-sm font-semibold text-gray-800">ข้อมูลการโอนเงิน (ดูจากสลิป) <span id="transferReqStar" class="text-red-600">*</span> <span id="transferOptionalHint" class="hidden text-xs font-normal text-gray-500">(กรอกเฉพาะกรณีร่วมบริจาคเงิน)</span></div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label for="transferDate" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">วันที่โอน</label>
@@ -877,10 +881,29 @@
         }
       }
 
+      function syncStep2EveningState() {
+        const hasEvening = isEveningSessionSelected();
+        const donationYes = isDonationChoiceYes();
+        const needsTransfer = hasEvening || donationYes;
+
+        $("eveningExemptNotice").classList.toggle("hidden", hasEvening);
+        $("eveningRequiredNotice").classList.toggle("hidden", !hasEvening);
+
+        $("regFeeStatusSection").classList.toggle("hidden", !hasEvening);
+        if (!hasEvening) {
+          document.querySelectorAll('input[name="regFeeStatus"]').forEach((r) => { r.checked = false; });
+        }
+
+        $("transferDetailsSection").classList.toggle("hidden", !needsTransfer);
+        $("transferReqStar").classList.toggle("hidden", !needsTransfer);
+        $("transferOptionalHint").classList.toggle("hidden", needsTransfer);
+      }
+
       function updatePaymentGuidance() {
         const status = document.querySelector('input[name="regFeeStatus"]:checked')?.value || "";
         const box = $("paymentGuidanceBox");
-        if (status === "โอนพร้อมเงินบริจาค") {
+        const hasEvening = isEveningSessionSelected();
+        if (hasEvening && status === "โอนพร้อมเงินบริจาค") {
           box.className = "rounded-2xl border border-emerald-200 bg-forest-soft px-4 py-3 text-xs sm:text-sm text-forest-dark leading-relaxed mt-2";
           box.innerHTML =
             "<strong>คำแนะนำสำหรับผู้เลือก “โอนพร้อมเงินบริจาค”:</strong> กรุณาโอนยอดรวม (ค่าลงทะเบียน 700 บาท + ยอดร่วมบริจาคถวายภัตตาหารตามศรัทธา) เข้าบัญชี <strong>216-2-37906-5</strong> ในรายการเดียว และกรอกวันที่ เวลา และเลข 4 ตัวท้ายบัญชีที่โอนด้านล่าง พร้อมเก็บสลิปไว้ยืนยันกับทีมงานครับ";
@@ -901,6 +924,7 @@
           : "ไม่เข้าร่วมงานกลางคืน (ไม่ต้องโอนค่าลงทะเบียน 700 บาท) + บริจาคภัตตาหาร " + donation.toLocaleString("th-TH") + " บาท";
         $("totalAmount").textContent = total.toLocaleString("th-TH") + " บาท";
         updateDonationWarning();
+        syncStep2EveningState();
       }
 
       // Phone validation helper (Thai mobile / landline digits 9-10 digits)
@@ -1408,6 +1432,7 @@
         })();
         updateFeeSummary();
         updatePaymentGuidance();
+        syncStep2EveningState();
 
         $("btnCloseNotice").addEventListener("click", hideNotice);
         $("noticeModal").addEventListener("click", (e) => {
