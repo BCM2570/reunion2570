@@ -576,11 +576,11 @@
             ตั้งค่าลิงก์ Google Apps Script (/exec)
           </label>
           <span id="scriptStatusBadge" class="text-xs font-bold text-forest-dark bg-forest-soft px-3 py-1 rounded-full">
-            กำลังใช้ลิงก์เริ่มต้น (เฉพาะเบราว์เซอร์/เครื่องนี้)
+            เชื่อมต่อระบบกลางอัตโนมัติ (ใช้ได้ทุกเครื่อง)
           </span>
         </div>
         <p class="text-xs text-gray-500">
-          การตั้งค่าลิงก์ /exec จะถูกบันทึกไว้ในเบราว์เซอร์หรืออุปกรณ์ที่ใช้งานปัจจุบันเท่านั้น
+          ระบบใช้ลิงก์ /exec กลางที่ฝังไว้ในโค้ดเป็นหลัก เพื่อให้ทุกเครื่องเห็นข้อมูลตรงกันอัตโนมัติ
         </p>
         <div class="flex flex-col sm:flex-row gap-2">
           <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"
@@ -712,7 +712,7 @@
       "use strict";
 
       // Configuration constants
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8UVzW4aKyfjXNvSVpmop4hKlHWWBtt8OzXUifYZPT9h2qGG8eSrxH86i8Sm2UYIk2dg/exec";
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3MAVXBpBu-i9yeAxvicdQlZ7EMT7HrFuXLrrBHk1AmGFHIPq4QoGtYIVOarHDDPKXuA/exec";
       const SCRIPT_URL_STORAGE_KEY = "mcu_bp_reunion_2570_script_url_v1";
       const LOCAL_STORAGE_KEY = "mcu_bp_reunion_2570_records_v1";
       const BASE_FEE = 700;
@@ -783,31 +783,21 @@
         }
       }
 
-      // Browser-scoped custom script URL getter/setter
+      // Always use the centralized SCRIPT_URL embedded in this file so all devices stay in sync
       function getScriptUrl() {
-        try {
-          const saved = localStorage.getItem(SCRIPT_URL_STORAGE_KEY);
-          return saved && saved.trim() ? saved.trim() : SCRIPT_URL;
-        } catch (err) {
-          return SCRIPT_URL;
-        }
+        return SCRIPT_URL;
       }
 
       function hasCustomScriptUrl() {
-        try {
-          const saved = localStorage.getItem(SCRIPT_URL_STORAGE_KEY);
-          return Boolean(saved && saved.trim());
-        } catch (err) {
-          return false;
-        }
+        return false;
       }
 
       function updateScriptUrlBadge() {
         $("scriptUrlInput").value = getScriptUrl();
         if (hasCustomScriptUrl()) {
-          $("scriptStatusBadge").textContent = "กำลังใช้ลิงก์ที่ตั้งค่าเอง (เฉพาะเบราว์เซอร์/เครื่องนี้)";
+          $("scriptStatusBadge").textContent = "กำลังใช้ลิงก์ที่กำหนดเอง (เฉพาะเครื่องนี้)";
         } else {
-          $("scriptStatusBadge").textContent = "กำลังใช้ลิงก์เริ่มต้น (เฉพาะเบราว์เซอร์/เครื่องนี้)";
+          $("scriptStatusBadge").textContent = "เชื่อมต่อระบบกลางอัตโนมัติ (ใช้ได้ทุกเครื่อง)";
         }
       }
 
