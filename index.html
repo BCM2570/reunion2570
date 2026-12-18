@@ -115,6 +115,7 @@
   <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-5 sm:py-6 space-y-5">
     <!-- Registration View -->
     <div id="registrationView" class="space-y-5">
+      <input type="text" id="hpWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
       <!-- Hero Banner -->
       <section class="rounded-3xl bg-gradient-to-br from-forest-dark via-forest-mid to-[#0f3825] text-white px-5 py-7 sm:px-9 sm:py-9 shadow-md text-center space-y-3">
         <div class="inline-flex items-center bg-white/15 border border-white/25 px-4 py-1 rounded-full text-xs sm:text-sm font-medium">
@@ -570,6 +571,7 @@
             <div class="py-2"><strong>ช่วงเวลาที่เข้าร่วม:</strong> <span id="sumSessions"></span></div>
             <div class="py-2"><strong>สถานะค่าลงทะเบียนและยอดรวม:</strong> <span id="sumPayment"></span></div>
             <div class="py-2"><strong>การร่วมบริจาคสิ่งของ:</strong> <span id="sumItemDonation"></span></div>
+            <div class="py-2"><strong>รหัสอ้างอิง:</strong> <span id="sumRef" class="font-bold"></span></div>
             <div class="py-2"><strong>เวลาที่ทำรายการ:</strong> <span id="sumTimestamp"></span></div>
           </div>
           <div class="pt-2">
@@ -733,7 +735,7 @@
       "use strict";
 
       // Configuration constants
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwamQZStEdB_OzbiCTEwNkhmrQTZo8WC73W_G630LybU-Lhygnz_9bt9e9WzG8G5GQahg/exec";
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZpyJIVcx3wwth75QSGhzaTkGJh6u49vTkIXWyuVfmxrrJhao3vz6V7DCyamn9DNOCWg/exec";
       const BASE_FEE = 700;
       const EVENING_SESSION_VALUE = "17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา";
 
@@ -770,7 +772,23 @@
         return await res.json();
       }
 
+      let staffIdleTimer = null;
+      function resetStaffIdle() {
+        clearTimeout(staffIdleTimer);
+        if (!isStaffUnlocked) return;
+        staffIdleTimer = setTimeout(function () {
+          if (isStaffUnlocked) {
+            lockStaff();
+            showNotice("ออกจากโหมดทีมงานอัตโนมัติ เพราะไม่ได้ใช้งานเกิน 10 นาที");
+          }
+        }, 10 * 60 * 1000);
+      }
+      ["click", "keydown", "touchstart", "scroll"].forEach(function (ev) {
+        document.addEventListener(ev, resetStaffIdle, { passive: true });
+      });
+
       function lockStaff() {
+        clearTimeout(staffIdleTimer);
         isStaffUnlocked = false;
         staffPin = "";
         recordsCache = [];
@@ -1078,7 +1096,7 @@
         });
         const json = await res.json();
         if (res.ok && json && json.status === "success") {
-          return { mode: "readable_ok", message: json.message || "ระบบบันทึกข้อมูลเรียบร้อย" };
+          return { mode: "readable_ok", message: json.message || "ระบบบันทึกข้อมูลเรียบร้อย", slipFailed: json.slip === "failed" };
         }
         if (json && json.status === "error") {
           return { mode: "readable_error", message: json.message || "เกิดข้อผิดพลาดจากระบบบันทึกข้อมูล" };
@@ -1087,14 +1105,31 @@
       }
 
       function showConfirmationCard(payload, statusResult) {
+        // Not saved (or not confirmed): keep the form so the person can fix the data and press confirm again
+        if (statusResult.mode !== "readable_ok") {
+          const errEl = $("step3Error");
+          errEl.textContent = statusResult.mode === "readable_error"
+            ? statusResult.message + " กรุณาตรวจข้อมูลแล้วกด “ยืนยันการลงทะเบียน” อีกครั้ง หรือแจ้งทีมงาน"
+            : "ยังยืนยันไม่ได้ว่าบันทึกสำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วกด “ยืนยันการลงทะเบียน” อีกครั้ง (ระบบจะไม่บันทึกซ้ำ) หากยังไม่สำเร็จให้แคปหน้าจอส่งทีมงาน";
+          errEl.classList.remove("hidden");
+          $("step3NavActions").classList.remove("hidden");
+          $("submittingBanner").classList.add("hidden");
+          errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
         const donationNum = Number(payload.mealDonation || 0) || 0;
         const baseFeeNum = getCurrentBaseFee();
         const totalNum = baseFeeNum + donationNum;
         const nowText = new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
 
         if (statusResult.mode === "readable_ok") {
-          $("confirmHeading").textContent = "ลงทะเบียนสำเร็จแล้ว — ส่งข้อมูลเรียบร้อย";
-          $("confirmStatusNote").textContent = statusResult.message + " • แคปหน้าจอนี้เก็บไว้เป็นหลักฐานได้เลยครับ";
+          if (statusResult.slipFailed) {
+            $("confirmHeading").textContent = "บันทึกข้อมูลแล้ว — แต่ยังไม่ได้รับสลิป";
+            $("confirmStatusNote").textContent = statusResult.message + " • แคปหน้าจอนี้เก็บไว้ได้เลยครับ";
+          } else {
+            $("confirmHeading").textContent = "ลงทะเบียนสำเร็จแล้ว — ส่งข้อมูลเรียบร้อย";
+            $("confirmStatusNote").textContent = statusResult.message + " • แคปหน้าจอนี้เก็บไว้เป็นหลักฐานได้เลยครับ";
+          }
         } else if (statusResult.mode === "readable_error") {
           $("confirmHeading").textContent = "แจ้งเตือนจากระบบ — กรุณาตรวจสอบข้อมูล";
           $("confirmStatusNote").textContent = statusResult.message + " (กรุณาแคปหน้าจอและแจ้งทีมงาน)";
@@ -1115,6 +1150,7 @@
           (payload.transferInfo && payload.transferInfo !== "-" ? " • ข้อมูลโอน: " + payload.transferInfo : "");
         $("sumItemDonation").textContent = payload.itemDonation;
         $("sumTimestamp").textContent = nowText;
+        $("sumRef").textContent = String(payload.submissionId || "").slice(0, 8).toUpperCase() || "-";
 
         const card = $("confirmationCard");
         card.classList.remove("hidden");
@@ -1173,7 +1209,8 @@
           transferTime: String(r.transferTime || "-").trim(),
           transferLast4: String(r.transferLast4 || "-").trim(),
           mealDonation: Number(String(r.mealDonation || "0").replace(/[^0-9.-]/g, "")) || 0,
-          itemDonation: String(r.itemDonation || "").trim()
+          itemDonation: String(r.itemDonation || "").trim(),
+          ref: String(r.ref || "").trim()
         };
       }
 
@@ -1210,7 +1247,8 @@
             row.transferDate,
             row.transferTime,
             row.transferLast4,
-            row.itemDonation
+            row.itemDonation,
+            row.ref
           ].join(" ").toLowerCase().indexOf(q) !== -1;
         });
 
@@ -1281,7 +1319,7 @@
 
           return '<tr class="' + rowClass + '">' +
             '<td class="px-3 py-2.5 text-gray-600">' + (idx + 1) + '</td>' +
-            '<td class="sticky left-0 z-10 ' + stickyBg + ' px-3 py-2.5 font-semibold text-gray-900 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)]">' + escapeHtml(item.fullName) + dupBadge + '</td>' +
+            '<td class="sticky left-0 z-10 ' + stickyBg + ' px-3 py-2.5 font-semibold text-gray-900 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)]">' + escapeHtml(item.fullName) + dupBadge + (item.ref ? '<div class="text-[11px] font-normal text-gray-500">รหัส ' + escapeHtml(item.ref) + '</div>' : '') + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.cohort) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.phone) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.lineId) + '</td>' +
@@ -1405,6 +1443,7 @@
           if (data.status === "success") {
             isStaffUnlocked = true;
             staffPin = entered;
+            resetStaffIdle();
             recordsCache = (Array.isArray(data.rows) ? data.rows : []).map(normalizeRow);
             $("pinModal").classList.add("hidden");
             $("registrationView").classList.add("hidden");
@@ -1585,6 +1624,7 @@
           const payload = buildPayload();
           if (!pendingSubmissionId) pendingSubmissionId = newSubmissionId();
           payload.submissionId = pendingSubmissionId;
+          payload.website = ($("hpWebsite") && $("hpWebsite").value) || "";
           const submitBtn = $("btnSubmitForm");
           submitBtn.disabled = true;
           submitBtn.textContent = "กำลังบันทึกข้อมูล...";
