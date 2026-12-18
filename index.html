@@ -728,7 +728,7 @@
       "use strict";
 
       // Configuration constants
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8HY9GcbIR77VKD1g0UPvu1mD35M9nDbcfAtg1j68Z44nYKMOBj2wF8TSxJWmbD18l4Q/exec";
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzf0yTTXRGgvxXLkoe-wGLOu9GB9q8WMqYgS74IlOzKWHL9ssKc2_TAPWxvDbaUJa1N/exec";
       const BASE_FEE = 700;
 
       // State
@@ -1056,7 +1056,8 @@
           $("confirmHeading").textContent = "ยังยืนยันไม่ได้ว่าบันทึกสำเร็จ";
           $("confirmStatusNote").textContent = "กรุณาตรวจอินเทอร์เน็ตแล้วกด “ยืนยันการลงทะเบียน” อีกครั้ง หากยังไม่สำเร็จ ให้แคปหน้าจอส่งทีมงาน";
         }
-        $("step3NavActions").classList.toggle("hidden", statusResult.mode === "readable_ok");
+        $("step3NavActions").classList.add("hidden");
+        $("submittingBanner").classList.add("hidden");
 
         $("sumName").textContent = payload.fullName;
         $("sumCohort").textContent = payload.cohort;
@@ -1071,12 +1072,8 @@
 
         const card = $("confirmationCard");
         card.classList.remove("hidden");
-        if (statusResult.mode === "readable_ok") {
-          ["progressSection", "step1", "step2", "step3"].forEach((id) => $(id).classList.add("hidden"));
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
+        ["progressSection", "step1", "step2", "step3"].forEach((id) => $(id).classList.add("hidden"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function resetFormForNextPerson() {
