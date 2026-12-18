@@ -282,7 +282,7 @@
             <div>หากไม่ประสงค์บริจาคถวายภัตตาหาร สามารถข้ามไป <strong>“ขั้นตอนที่ 3: ร่วมบริจาคสิ่งของ”</strong> ได้เลยครับ หรือหากต้องการร่วมบริจาคตามศรัทธา ให้เลือก “ร่วมบริจาคตามศรัทธา” และกรอกข้อมูลการโอนด้านล่าง</div>
           </div>
           <div id="eveningRequiredNotice" class="rounded-2xl bg-reunion-goldSoft border border-reunion-goldBorder px-4 py-3 text-amber-950 font-semibold text-xs sm:text-sm leading-relaxed">
-            บังคับโอนเฉพาะผู้ที่เลือกเข้าร่วมงานกลางคืน (ช่วง 3: 17.00-21.30 น.) ค่าลงทะเบียน 700 บาท และร่วมบริจาคถวายภัตตาหาร ณ อาคารหอฉัน ชั้น 2 มจร. ตามศรัทธา
+            โอนเฉพาะผู้ที่เลือกเข้าร่วมงานกลางคืน (ช่วง 3: 17.00-21.30 น.) ค่าลงทะเบียน 700 บาท และร่วมบริจาคถวายภัตตาหาร ณ อาคารหอฉัน ชั้น 2 มจร. ตามศรัทธา
           </div>
         </div>
 
@@ -732,7 +732,7 @@
       "use strict";
 
       // Configuration constants
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwRx43LvWnt24aYD_BfPnmcpOsBT4CarepErYmfQXeWkmV4je3MataW-C1_KYNA37A00g/exec";
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyWRacMcuRJkeViDiXkIPi6XKZ8QrQBjptLKN1jqoGUP51ocWy8eDxPgYaipvNjnZxiXQ/exec";
       const BASE_FEE = 700;
       const EVENING_SESSION_VALUE = "17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา";
 
@@ -1550,7 +1550,7 @@
             return;
           }
           if (!$("pdpaConsent").checked) {
-            errEl.textContent = "กรุณาติ๊กยินยอมการคุ้มครองข้อมูลส่วนบุคคล (PDPA) ก่อนยืนยันการลงทะเบียนครับ";
+            errEl.textContent = "กรุณาเลือกยินยอมการคุ้มครองข้อมูลส่วนบุคคล (PDPA) ก่อนยืนยันการลงทะเบียนครับ";
             errEl.classList.remove("hidden");
             return;
           }
