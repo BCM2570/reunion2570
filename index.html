@@ -131,7 +131,7 @@
       </section>
 
       <!-- Step Progress Card -->
-      <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-[#d9e2dc] space-y-3">
+      <section id="progressSection" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-[#d9e2dc] space-y-3">
         <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
           <span id="progressLabel" class="font-display font-bold text-forest-dark">ขั้นตอนที่ 1 จาก 3: ข้อมูลผู้ลงทะเบียนและช่วงเวลา</span>
           <span id="progressPercent" class="font-display font-extrabold text-reunion-gold">33%</span>
@@ -515,9 +515,12 @@
             ยืนยันการลงทะเบียน
           </button>
         </div>
+      </section>
 
+      <!-- Confirmation page (replaces the form after a successful submit) -->
+      <section>
         <!-- Instant Confirmation Card -->
-        <div id="confirmationCard" class="hidden bg-forest-soft border-2 border-forest-dark rounded-2xl p-4 sm:p-6 space-y-3 mt-4">
+        <div id="confirmationCard" class="hidden bg-forest-soft border-2 border-forest-dark rounded-2xl p-4 sm:p-6 space-y-3 mt-0">
           <div id="confirmHeading" class="font-display font-extrabold text-lg sm:text-xl text-forest-dark">
             ลงทะเบียนสำเร็จแล้ว
           </div>
@@ -1095,7 +1098,12 @@
 
         const card = $("confirmationCard");
         card.classList.remove("hidden");
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (statusResult.mode === "readable_ok") {
+          ["progressSection", "step1", "step2", "step3"].forEach((id) => $(id).classList.add("hidden"));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       }
 
       function resetFormForNextPerson() {
@@ -1124,6 +1132,7 @@
         $("step3Error").classList.add("hidden");
         $("confirmationCard").classList.add("hidden");
         $("step3NavActions").classList.remove("hidden");
+        $("progressSection").classList.remove("hidden");
         pendingSubmissionId = "";
         goToStep(1);
       }
@@ -1483,6 +1492,7 @@
             return;
           }
           errEl.classList.add("hidden");
+          $("confirmationCard").classList.add("hidden");
 
           // Refresh pre-review values and hide #step3NavActions immediately upon confirmation
           updatePreReviewBox();
