@@ -205,7 +205,7 @@
             </div>
             <div>
               <label for="lineId" class="block text-sm font-semibold text-gray-800 mb-1.5">
-                ไอดีไลน์ <span class="text-red-600">*</span>
+                ไอดีไลน์ <span class="text-xs font-normal text-gray-500">(หากไม่มีเว้นว่างหรือใส่ - ได้)</span>
               </label>
               <input type="text" id="lineId" placeholder="เช่น @somchai หรือเบอร์โทรที่ผูกไลน์"
                 class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
@@ -375,6 +375,24 @@
               <input type="text" id="transferLast4" inputmode="numeric" maxlength="4" placeholder="เช่น 1234" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
             </div>
           </div>
+          <!-- Optional Slip Upload -->
+          <div class="pt-2 space-y-1.5">
+            <label for="slipFile" class="block text-xs sm:text-sm font-semibold text-gray-800">
+              แนบรูปสลิปการโอนเงิน <span class="text-xs font-normal text-gray-500">(ไม่บังคับ — หากไม่สะดวกแนบสามารถข้ามได้ครับ)</span>
+            </label>
+            <input type="file" id="slipFile" accept="image/*"
+              class="block w-full text-xs sm:text-sm text-gray-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs sm:file:text-sm file:font-semibold file:bg-forest-soft file:text-forest-dark hover:file:bg-forest-pale cursor-pointer border border-gray-300 rounded-xl bg-white p-1.5" />
+            <div id="slipPreviewWrap" class="hidden pt-1 flex items-center gap-3">
+              <img id="slipPreviewImg" src="" alt="ตัวอย่างสลิป" class="h-20 w-auto rounded-lg border border-gray-300 object-contain bg-gray-50" />
+              <div class="text-xs text-gray-700 space-y-1">
+                <div id="slipFileName" class="font-semibold truncate max-w-[200px]"></div>
+                <button type="button" id="btnRemoveSlip" class="text-red-600 hover:underline font-semibold cursor-pointer">ลบรูปสลิป</button>
+              </div>
+            </div>
+            <p class="text-xs text-gray-500">
+              * รองรับไฟล์รูปภาพ (JPG, PNG) ขนาดไม่เกิน 5 MB • หากไม่สะดวกแนบ สามารถกดข้ามหรือส่งรูปสลิปให้ทีมงานทางไลน์ชมรมแทนได้ครับ
+            </p>
+          </div>
         </div>
 
         <div id="step2Error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700"></div>
@@ -487,6 +505,7 @@
             <div class="py-1.5"><strong class="text-forest-dark">ช่วงเวลาที่เข้าร่วม:</strong> <span id="revSessions">-</span></div>
             <div class="py-1.5"><strong class="text-forest-dark">อาหารที่แพ้หรือไม่รับประทาน:</strong> <span id="revAllergy">-</span></div>
             <div class="py-1.5"><strong class="text-forest-dark">สถานะการโอนและยอดรวม:</strong> <span id="revPayment">-</span></div>
+            <div class="py-1.5"><strong class="text-forest-dark">รูปสลิปที่แนบ:</strong> <span id="revSlip">-</span></div>
             <div class="py-1.5"><strong class="text-forest-dark">การร่วมบริจาคสิ่งของ:</strong> <span id="revItemDonation">-</span></div>
           </div>
         </div>
@@ -551,7 +570,7 @@
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
           <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">โหมดทีมงาน • สรุปยอดและรายชื่อ</h2>
-          <p class="text-xs sm:text-sm text-gray-500 mt-0.5">ตั้งค่าลิงก์ Google Apps Script ดึงข้อมูลล่าสุด และส่งออกไฟล์ CSV (UTF-8 BOM)</p>
+          <p class="text-xs sm:text-sm text-gray-500 mt-0.5">ดึงข้อมูลล่าสุดจาก Google Sheets และส่งออกไฟล์ CSV (UTF-8 BOM)</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btnSyncSheets"
@@ -569,27 +588,12 @@
         </div>
       </div>
 
-      <!-- Script URL Configuration -->
-      <div class="bg-[#f8faf9] border border-[#d9e2dc] rounded-2xl p-4 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <label for="scriptUrlInput" class="font-display font-bold text-xs sm:text-sm text-gray-800">
-            ตั้งค่าลิงก์ Google Apps Script (/exec)
-          </label>
-          <span id="scriptStatusBadge" class="text-xs font-bold text-forest-dark bg-forest-soft px-3 py-1 rounded-full">
-            เชื่อมต่อระบบกลางอัตโนมัติ (ใช้ได้ทุกเครื่อง)
-          </span>
-        </div>
-        <p class="text-xs text-gray-500">
-          ระบบใช้ลิงก์ /exec กลางที่ฝังไว้ในโค้ดเป็นหลัก เพื่อให้ทุกเครื่องเห็นข้อมูลตรงกันอัตโนมัติ
-        </p>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"
-            class="flex-1 rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
-          <button type="button" id="btnSaveScriptUrl"
-            class="btn-action bg-forest-dark hover:bg-forest-mid text-white font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer shrink-0">
-            บันทึกลิงก์ /exec
-          </button>
-        </div>
+      <!-- Read-only Connection Status Banner -->
+      <div class="bg-[#f8faf9] border border-[#d9e2dc] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <span class="font-display font-bold text-xs sm:text-sm text-gray-800">สถานะการเชื่อมต่อ Google Sheets</span>
+        <span id="scriptStatusBadge" class="text-xs font-bold text-forest-dark bg-forest-soft px-3 py-1 rounded-full">
+          เชื่อมต่อระบบกลางอัตโนมัติ (ใช้ได้ทุกเครื่อง)
+        </span>
       </div>
 
       <div id="staffSyncMessage" class="text-xs sm:text-sm text-gray-600"></div>
@@ -636,13 +640,13 @@
           class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
       </div>
 
-      <!-- 11-Column Registrations Table -->
+      <!-- 13-Column Registrations Table (with sticky Name column for mobile) -->
       <div class="overflow-x-auto border border-[#d9e2dc] rounded-2xl">
         <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[1300px]">
           <thead class="bg-forest-dark text-white">
             <tr>
               <th class="px-3 py-3 font-display font-semibold">#</th>
-              <th class="px-3 py-3 font-display font-semibold">ชื่อ-นามสกุล</th>
+              <th class="sticky left-0 z-10 bg-forest-dark px-3 py-3 font-display font-semibold shadow-[2px_0_5px_-2px_rgba(0,0,0,0.2)]">ชื่อ-นามสกุล</th>
               <th class="px-3 py-3 font-display font-semibold">รุ่น/สถานะ</th>
               <th class="px-3 py-3 font-display font-semibold">โทรศัพท์</th>
               <th class="px-3 py-3 font-display font-semibold">ไอดีไลน์</th>
@@ -713,8 +717,6 @@
 
       // Configuration constants
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3MAVXBpBu-i9yeAxvicdQlZ7EMT7HrFuXLrrBHk1AmGFHIPq4QoGtYIVOarHDDPKXuA/exec";
-      const SCRIPT_URL_STORAGE_KEY = "mcu_bp_reunion_2570_script_url_v1";
-      const LOCAL_STORAGE_KEY = "mcu_bp_reunion_2570_records_v1";
       const BASE_FEE = 700;
 
       // State
@@ -723,6 +725,9 @@
       let currentStep = 1;
       let staffPin = "";
       let pendingSubmissionId = "";
+      let selectedSlipBase64 = "";
+      let selectedSlipMimeType = "";
+      let selectedSlipName = "";
 
       function newSubmissionId() {
         try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
@@ -765,74 +770,37 @@
         $("noticeModal").classList.add("hidden");
       }
 
-      // Copy utility with execCommand fallback for iframe/restricted environments
+      // Copy utility: Clipboard API first with execCommand fallback for LINE/restricted browsers
       function copyText(text, doneMessage) {
-        try {
-          const temp = document.createElement("textarea");
-          temp.value = text;
-          temp.setAttribute("readonly", "");
-          temp.style.position = "fixed";
-          temp.style.left = "-9999px";
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand("copy");
-          document.body.removeChild(temp);
-          showNotice(doneMessage);
-        } catch (err) {
-          showNotice("ไม่สามารถคัดลอกได้ กรุณาคัดลอกข้อความด้วยตนเองครับ");
+        const fallbackCopy = () => {
+          try {
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "fixed";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showNotice(doneMessage);
+          } catch (err) {
+            showNotice("ไม่สามารถคัดลอกได้ กรุณาคัดลอกข้อความด้วยตนเองครับ");
+          }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showNotice(doneMessage))
+            .catch(fallbackCopy);
+        } else {
+          fallbackCopy();
         }
       }
 
       // Always use the centralized SCRIPT_URL embedded in this file so all devices stay in sync
       function getScriptUrl() {
         return SCRIPT_URL;
-      }
-
-      function hasCustomScriptUrl() {
-        return false;
-      }
-
-      function updateScriptUrlBadge() {
-        $("scriptUrlInput").value = getScriptUrl();
-        if (hasCustomScriptUrl()) {
-          $("scriptStatusBadge").textContent = "กำลังใช้ลิงก์ที่กำหนดเอง (เฉพาะเครื่องนี้)";
-        } else {
-          $("scriptStatusBadge").textContent = "เชื่อมต่อระบบกลางอัตโนมัติ (ใช้ได้ทุกเครื่อง)";
-        }
-      }
-
-      function saveScriptUrl(url) {
-        const clean = String(url || "").trim();
-        if (!clean.startsWith("https://script.google.com/macros/s/")) {
-          showNotice("กรุณากรอกลิงก์ Google Apps Script ที่ขึ้นต้นด้วย https://script.google.com/macros/s/ ครับ");
-          return false;
-        }
-        try {
-          localStorage.setItem(SCRIPT_URL_STORAGE_KEY, clean);
-        } catch (err) {
-          console.warn("Failed saving script URL:", err);
-        }
-        updateScriptUrlBadge();
-        return true;
-      }
-
-      // Local backup records helper
-      function loadLocalRecords() {
-        try {
-          const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (err) {
-          return [];
-        }
-      }
-
-      function saveLocalRecords(list) {
-        try {
-          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(Array.isArray(list) ? list : []));
-        } catch (err) {
-          console.warn("Failed saving local records:", err);
-        }
       }
 
       function updateStaffBadgeCount(count) {
@@ -919,13 +887,12 @@
       function validateStep1() {
         const fullName = $("fullName").value.trim();
         const phone = $("phone").value.trim();
-        const lineId = $("lineId").value.trim();
         const cohort = $("cohort").value.trim();
         const sessions = Array.from(document.querySelectorAll('input[name="session"]:checked')).map((el) => el.value);
 
         const errEl = $("step1Error");
-        if (!fullName || !phone || !lineId || !cohort || sessions.length === 0) {
-          errEl.textContent = "กรุณากรอก ชื่อ-นามสกุล / ฉายา โทรศัพท์ ไอดีไลน์ เลือกรุ่นที่ศึกษา/สถานะ และเลือกช่วงเวลาที่เข้าร่วมงานอย่างน้อย 1 ช่วงครับ";
+        if (!fullName || !phone || !cohort || sessions.length === 0) {
+          errEl.textContent = "กรุณากรอก ชื่อ-นามสกุล / ฉายา โทรศัพท์ เลือกรุ่นที่ศึกษา/สถานะ และเลือกช่วงเวลาที่เข้าร่วมงานอย่างน้อย 1 ช่วงครับ";
           errEl.classList.remove("hidden");
           return false;
         }
@@ -1010,7 +977,7 @@
           fullName: $("fullName").value.trim(),
           cohort: cohortDetail ? cohortBase + " (" + cohortDetail + ")" : cohortBase,
           phone: $("phone").value.trim(),
-          lineId: $("lineId").value.trim(),
+          lineId: $("lineId").value.trim() || "-",
           sessions: sessions,
           foodAllergy: $("foodAllergy").value.trim() || "-",
           regFeeStatus: document.querySelector('input[name="regFeeStatus"]:checked')?.value || "",
@@ -1019,7 +986,10 @@
           transferTime: tp.time || "-",
           transferLast4: tp.last4 || "-",
           mealDonation: String(donation),
-          itemDonation: document.querySelector('input[name="itemDonation"]:checked')?.value || "ไม่ร่วมบริจาคสิ่งของ"
+          itemDonation: document.querySelector('input[name="itemDonation"]:checked')?.value || "ไม่ร่วมบริจาคสิ่งของ",
+          slipBase64: selectedSlipBase64 || "",
+          slipMimeType: selectedSlipMimeType || "",
+          slipFileName: selectedSlipName || ""
         };
       }
 
@@ -1039,6 +1009,7 @@
           " (รวม " + totalNum.toLocaleString("th-TH") + " บาท: ค่าลงทะเบียน 700 บาท + บริจาคภัตตาหาร " + donationNum.toLocaleString("th-TH") + " บาท)" +
           (p.transferInfo && p.transferInfo !== "-" ? " • ข้อมูลโอน: " + p.transferInfo : "");
         $("revItemDonation").textContent = p.itemDonation || "-";
+        $("revSlip").textContent = selectedSlipName ? "แนบแล้ว (" + selectedSlipName + ")" : "ไม่ได้แนบ";
       }
 
       // Send once only; success is reported only when the server confirms it
@@ -1117,6 +1088,12 @@
         const rItem = document.querySelector('input[name="itemDonation"][value="ไม่ร่วมบริจาคสิ่งของ"]');
         if (rItem) rItem.checked = true;
         $("pdpaConsent").checked = false;
+        selectedSlipBase64 = "";
+        selectedSlipMimeType = "";
+        selectedSlipName = "";
+        if ($("slipFile")) $("slipFile").value = "";
+        if ($("slipPreviewWrap")) $("slipPreviewWrap").classList.add("hidden");
+        if ($("slipPreviewImg")) $("slipPreviewImg").src = "";
         $("step1Error").classList.add("hidden");
         $("step2Error").classList.add("hidden");
         $("step3Error").classList.add("hidden");
@@ -1132,7 +1109,7 @@
           fullName: String(r.fullName || "").trim(),
           cohort: String(r.cohort || "").trim(),
           phone: String(r.phone || "").replace(/^'/, "").trim(),
-          lineId: String(r.lineId || "").trim(),
+          lineId: String(r.lineId || "-").trim(),
           sessions: String(r.sessions || "").trim(),
           foodAllergy: String(r.foodAllergy || "-").trim(),
           regFeeStatus: String(r.regFeeStatus || "").trim(),
@@ -1243,10 +1220,11 @@
             : "";
 
           const rowClass = isDup ? "bg-amber-50/70" : "";
+          const stickyBg = isDup ? "bg-amber-50" : "bg-white";
 
           return '<tr class="' + rowClass + '">' +
             '<td class="px-3 py-2.5 text-gray-600">' + (idx + 1) + '</td>' +
-            '<td class="px-3 py-2.5 font-semibold text-gray-900">' + escapeHtml(item.fullName) + dupBadge + '</td>' +
+            '<td class="sticky left-0 z-10 ' + stickyBg + ' px-3 py-2.5 font-semibold text-gray-900 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)]">' + escapeHtml(item.fullName) + dupBadge + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.cohort) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.phone) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.lineId) + '</td>' +
@@ -1349,8 +1327,7 @@
         if (isStaffUnlocked) {
           $("registrationView").classList.add("hidden");
           $("staffView").classList.remove("hidden");
-          updateScriptUrlBadge();
-          syncFromGoogleSheets({ silent: false });
+          syncFromGoogleSheets();
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
@@ -1375,7 +1352,6 @@
             $("pinModal").classList.add("hidden");
             $("registrationView").classList.add("hidden");
             $("staffView").classList.remove("hidden");
-            updateScriptUrlBadge();
             updateStaffBadgeCount(recordsCache.length);
             renderStaffTable();
             $("staffSyncMessage").textContent = "อัปเดตข้อมูลล่าสุดแล้ว (" + recordsCache.length + " รายการ)";
@@ -1399,10 +1375,8 @@
           const iso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
           $("transferDate").max = iso;
         })();
-        updateScriptUrlBadge();
         updateFeeSummary();
         updatePaymentGuidance();
-
 
         $("btnCloseNotice").addEventListener("click", hideNotice);
         $("noticeModal").addEventListener("click", (e) => {
@@ -1452,6 +1426,49 @@
           radio.addEventListener("change", updatePreReviewBox);
         });
 
+        $("slipFile").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) {
+            selectedSlipBase64 = "";
+            selectedSlipMimeType = "";
+            selectedSlipName = "";
+            $("slipPreviewWrap").classList.add("hidden");
+            $("slipPreviewImg").src = "";
+            return;
+          }
+          if (!file.type.startsWith("image/")) {
+            showNotice("กรุณาเลือกไฟล์รูปภาพเท่านั้น (เช่น JPG, PNG) ครับ");
+            e.target.value = "";
+            return;
+          }
+          if (file.size > 5 * 1024 * 1024) {
+            showNotice("ขนาดไฟล์รูปภาพต้องไม่เกิน 5 MB ครับ");
+            e.target.value = "";
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = function (evt) {
+            const dataUrl = String(evt.target.result || "");
+            const parts = dataUrl.split(",");
+            selectedSlipBase64 = parts.length > 1 ? parts[1] : "";
+            selectedSlipMimeType = file.type;
+            selectedSlipName = file.name;
+            $("slipPreviewImg").src = dataUrl;
+            $("slipFileName").textContent = file.name;
+            $("slipPreviewWrap").classList.remove("hidden");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        $("btnRemoveSlip").addEventListener("click", () => {
+          selectedSlipBase64 = "";
+          selectedSlipMimeType = "";
+          selectedSlipName = "";
+          $("slipFile").value = "";
+          $("slipPreviewWrap").classList.add("hidden");
+          $("slipPreviewImg").src = "";
+        });
+
         $("btnCopyAcct").addEventListener("click", () => {
           const acct = $("accountNumber").textContent.trim();
           copyText(acct, "คัดลอกเลขที่บัญชี " + acct + " แล้วครับ");
@@ -1495,13 +1512,12 @@
           submitBtn.disabled = true;
           submitBtn.textContent = "กำลังบันทึกข้อมูล...";
 
-
           try {
             const statusResult = await sendRegistrationPost(payload);
             if (statusResult.mode === "readable_ok") pendingSubmissionId = "";
             showConfirmationCard(payload, statusResult);
           } catch (err) {
-            console.warn("Registration POST failed, saved locally:", err);
+            console.warn("Registration POST failed:", err);
             showConfirmationCard(payload, { mode: "local_only" });
           } finally {
             submitBtn.disabled = false;
@@ -1521,12 +1537,7 @@
           }
         });
 
-        $("btnSaveScriptUrl").addEventListener("click", () => {
-          if (saveScriptUrl($("scriptUrlInput").value)) {
-            syncFromGoogleSheets({ silent: false });
-          }
-        });
-        $("btnSyncSheets").addEventListener("click", () => syncFromGoogleSheets({ silent: false }));
+        $("btnSyncSheets").addEventListener("click", syncFromGoogleSheets);
         $("btnExportCsv").addEventListener("click", exportCsvUtf8Bom);
         $("staffSearch").addEventListener("input", renderStaffTable);
         $("btnExitStaff").addEventListener("click", () => {
