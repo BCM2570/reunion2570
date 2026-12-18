@@ -523,6 +523,18 @@
 
         <div id="step3Error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700"></div>
 
+        <!-- Submitting Status Indicator -->
+        <div id="submittingBanner" class="hidden rounded-2xl bg-forest-soft border-2 border-forest-mid/40 px-4 py-4 flex items-center justify-center gap-3 text-forest-dark shadow-sm">
+          <svg class="w-5 h-5 animate-spin shrink-0 text-forest-dark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <div class="text-center sm:text-left">
+            <div class="font-display font-bold text-sm sm:text-base">กำลังส่งข้อมูลลงทะเบียน...</div>
+            <div class="text-xs text-gray-600">กรุณารอสักครู่ และอย่าปิดหน้าต่างนี้ครับ</div>
+          </div>
+        </div>
+
         <!-- Step 3 Navigation Actions (hidden immediately upon submit) -->
         <div id="step3NavActions" class="pt-2 flex flex-col-reverse sm:flex-row justify-between gap-3">
           <button type="button" id="backToStep2"
@@ -1098,6 +1110,7 @@
         $("step2Error").classList.add("hidden");
         $("step3Error").classList.add("hidden");
         $("confirmationCard").classList.add("hidden");
+        $("submittingBanner").classList.add("hidden");
         $("step3NavActions").classList.remove("hidden");
         $("progressSection").classList.remove("hidden");
         pendingSubmissionId = "";
@@ -1501,9 +1514,11 @@
           errEl.classList.add("hidden");
           $("confirmationCard").classList.add("hidden");
 
-          // Refresh pre-review values and hide #step3NavActions immediately upon confirmation
+          // Refresh pre-review values and show submittingBanner while hiding #step3NavActions
           updatePreReviewBox();
           $("step3NavActions").classList.add("hidden");
+          $("submittingBanner").classList.remove("hidden");
+          $("submittingBanner").scrollIntoView({ behavior: "smooth", block: "center" });
 
           const payload = buildPayload();
           if (!pendingSubmissionId) pendingSubmissionId = newSubmissionId();
@@ -1520,6 +1535,7 @@
             console.warn("Registration POST failed:", err);
             showConfirmationCard(payload, { mode: "local_only" });
           } finally {
+            $("submittingBanner").classList.add("hidden");
             submitBtn.disabled = false;
             submitBtn.textContent = "ยืนยันการลงทะเบียน";
           }
