@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฟอร์มลงทะเบียนงานคืนสู่เหย้า ชพจ.มจร. 2570</title>
+  <!-- Tailwind CSS CDN for responsive layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Thai typography fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              dark: '#14452f',
+              mid: '#1d6443',
+              soft: '#eef6f1',
+              pale: '#e3f1e8'
+            },
+            reunion: {
+              bg: '#f6f7f2',
+              gold: '#d49b27',
+              goldSoft: '#fdf5e4',
+              goldBorder: '#edd6a1'
+            }
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'Noto Sans Thai', 'system-ui', 'sans-serif'],
+            display: ['Noto Sans Thai', 'Sarabun', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Theme tokens and custom polish */
+    :root {
+      --green-dark: #14452f;
+      --green-mid: #1d6443;
+      --green-soft: #eef6f1;
+      --gold: #d49b27;
+      --gold-soft: #fdf5e4;
+      --bg: #f6f7f2;
+      --border: #d9e2dc;
+    }
+
+    body {
+      font-family: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: #1f2933;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      accent-color: #14452f;
+    }
+
+    .choice-card {
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #1d6443;
+      background-color: #f7fbf8;
+    }
+
+    .btn-action {
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-reunion-bg text-gray-800 antialiased">
+  <!-- Top Bar -->
+  <header class="bg-forest-dark text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Inline SVG emblem -->
+        <div class="w-10 h-10 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3c2.4 3.4 3.8 6.3 3.8 8.8a3.8 3.8 0 0 1-7.6 0c0-2.5 1.4-5.4 3.8-8.8z" />
+            <path d="M5.2 10.5c2.1 0.8 3.6 2.3 4.3 4.6-2.3 0.6-4.5 0-6.1-1.7 0.4-1.1 1-2.1 1.8-2.9z" />
+            <path d="M18.8 10.5c-2.1 0.8-3.6 2.3-4.3 4.6 2.3 0.6 4.5 0 6.1-1.7-0.4-1.1-1-2.1-1.8-2.9z" />
+            <path d="M4.5 19c2.8-1.3 5.2-1.8 7.5-1.8s4.7 0.5 7.5 1.8" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-display font-bold text-sm sm:text-base leading-tight truncate">คืนสู่เหย้า ชพจ.มจร. 2570</div>
+          <div class="text-xs text-emerald-100/90 truncate">ชมรมพุทธจิตวิทยา มจร. ร่วมกับหลักสูตรสาขาวิชาพุทธจิตวิทยา</div>
+        </div>
+      </div>
+
+      <button type="button" id="btnOpenStaff"
+        class="btn-action bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl flex items-center gap-2 cursor-pointer shrink-0">
+        <span>สำหรับทีมงาน</span>
+        <span id="staffBadgeCount" style="display:none" class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full bg-reunion-gold text-gray-900 text-xs font-extrabold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-5 sm:py-6 space-y-5">
+    <!-- Registration View -->
+    <div id="registrationView" class="space-y-5">
+      <!-- Hero Banner -->
+      <section class="rounded-3xl bg-gradient-to-br from-forest-dark via-forest-mid to-[#0f3825] text-white px-5 py-7 sm:px-9 sm:py-9 shadow-md text-center space-y-3">
+        <div class="inline-flex items-center bg-white/15 border border-white/25 px-4 py-1 rounded-full text-xs sm:text-sm font-medium">
+          วันเสาร์ที่ 23 มกราคม 2570
+        </div>
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">คืนสู่เหย้า ชพจ.มจร. 2570</h1>
+        <p class="text-xs sm:text-base text-emerald-50/95 max-w-2xl mx-auto leading-relaxed">
+          ชมรมพุทธจิตวิทยา มจร. ร่วมกับหลักสูตรสาขาวิชาพุทธจิตวิทยา ขอเชิญศิษย์เก่าและนิสิตปัจจุบันร่วมงาน
+        </p>
+        <div class="pt-1">
+          <span class="inline-block bg-reunion-gold text-gray-900 font-display font-bold text-xs sm:text-sm px-5 py-2 rounded-full shadow-sm">
+            “รักกันเหมือนพี่ ดีกันเหมือนน้อง ปรองดองเหมือนญาติ”
+          </span>
+        </div>
+      </section>
+
+      <!-- Step Progress Card -->
+      <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-[#d9e2dc] space-y-3">
+        <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
+          <span id="progressLabel" class="font-display font-bold text-forest-dark">ขั้นตอนที่ 1 จาก 3: ข้อมูลผู้ลงทะเบียนและช่วงเวลา</span>
+          <span id="progressPercent" class="font-display font-extrabold text-reunion-gold">33%</span>
+        </div>
+        <div class="w-full h-2.5 bg-forest-pale rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-reunion-gold rounded-full transition-all duration-300" style="width: 33%;"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+          <button type="button" id="tabBtn1"
+            class="py-2.5 px-3 rounded-2xl border border-forest-dark bg-forest-soft text-forest-dark font-display font-bold cursor-pointer">
+            1. ข้อมูลและช่วงเวลา
+          </button>
+          <button type="button" id="tabBtn2"
+            class="py-2.5 px-3 rounded-2xl border border-[#d9e2dc] bg-white text-gray-500 font-display font-semibold cursor-pointer">
+            2. ค่าลงทะเบียนและภัตตาหาร
+          </button>
+          <button type="button" id="tabBtn3"
+            class="py-2.5 px-3 rounded-2xl border border-[#d9e2dc] bg-white text-gray-500 font-display font-semibold cursor-pointer">
+            3. ร่วมบริจาคสิ่งของ
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 1 -->
+      <section id="step1" class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-[#d9e2dc] space-y-5">
+        <div class="space-y-1">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 1: ข้อมูลผู้ลงทะเบียนและช่วงเวลาที่เข้าร่วม</h2>
+          <p class="text-xs sm:text-sm text-gray-500">ช่องที่มีเครื่องหมาย <span class="text-red-600 font-bold">*</span> จำเป็นต้องกรอกข้อมูล</p>
+        </div>
+
+        <!-- Schedule Box -->
+        <div class="bg-[#f8faf8] border border-[#d9e2dc] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="font-display font-bold text-sm sm:text-base text-gray-900">กำหนดการงานคืนสู่เหย้า ชพจ.มจร. 2570</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center bg-forest-pale text-forest-dark text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
+              วันเสาร์ที่ 23 มกราคม 2570
+            </span>
+            <span class="inline-flex items-center bg-reunion-goldSoft text-amber-900 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
+              ค่าลงทะเบียนเข้าร่วมงาน 700 บาท
+            </span>
+          </div>
+          <div class="space-y-2 pt-1 text-xs sm:text-sm text-gray-800">
+            <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed">
+              1) 09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร.
+            </div>
+            <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed">
+              2) 13.30-15.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา
+            </div>
+            <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed">
+              3) 17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="fullName" class="block text-sm font-semibold text-gray-800 mb-1.5">
+              ชื่อ-นามสกุล / ฉายา <span class="text-red-600">*</span>
+            </label>
+            <input type="text" id="fullName" placeholder="เช่น นายสมชาย ใจดี หรือ พระสมชาย จนฺทโชโต"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="phone" class="block text-sm font-semibold text-gray-800 mb-1.5">
+                โทรศัพท์ <span class="text-red-600">*</span>
+              </label>
+              <input type="tel" id="phone" placeholder="เช่น 081-234-5678"
+                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+            </div>
+            <div>
+              <label for="lineId" class="block text-sm font-semibold text-gray-800 mb-1.5">
+                ไอดีไลน์ <span class="text-red-600">*</span>
+              </label>
+              <input type="text" id="lineId" placeholder="เช่น @somchai หรือเบอร์โทรที่ผูกไลน์"
+                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+            </div>
+          </div>
+
+          <div>
+            <label for="cohort" class="block text-sm font-semibold text-gray-800 mb-1.5">
+              รุ่นที่ศึกษา/สถานะ <span class="text-red-600">*</span>
+            </label>
+            <select id="cohort"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark">
+              <option value="">-- เลือกรุ่นที่ศึกษาหรือสถานะ --</option>
+              <option value="ศิษย์เก่า">ศิษย์เก่า</option>
+              <option value="ศิษย์ปัจจุบัน">ศิษย์ปัจจุบัน</option>
+              <option value="คณาจารย์ / เจ้าหน้าที่">คณาจารย์ / เจ้าหน้าที่</option>
+              <option value="ผู้ติดตาม / กัลยาณมิตร">ผู้ติดตาม / กัลยาณมิตร</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="cohortDetail" class="block text-sm font-semibold text-gray-800 mb-1.5">
+              รายละเอียดรุ่น (เช่น ปริญญาเอก รุ่น xx, ปริญญาโท รุ่น xx)
+            </label>
+            <input type="text" id="cohortDetail" placeholder="เช่น ปริญญาเอก รุ่น xx, ปริญญาโท รุ่น xx"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-800">
+              ช่วงเวลาที่เข้าร่วมงาน (เลือกได้หลายช่วง) <span class="text-red-600">*</span>
+            </label>
+            <div class="space-y-2.5">
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+                <input type="checkbox" name="session" value="09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร." class="mt-1 w-4 h-4 shrink-0" />
+                <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร.</span>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+                <input type="checkbox" name="session" value="13.30-15.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา" class="mt-1 w-4 h-4 shrink-0" />
+                <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">13.30-15.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา</span>
+              </label>
+              <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+                <input type="checkbox" name="session" value="17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา" class="mt-1 w-4 h-4 shrink-0" />
+                <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="foodAllergy" class="block text-sm font-semibold text-gray-800 mb-1.5">
+              อาหารที่แพ้หรือไม่รับประทาน
+            </label>
+            <input type="text" id="foodAllergy" placeholder="เช่น แพ้อาหารทะเล, มังสวิรัติ, ไม่รับประทานเนื้อวัว (หากไม่มีเว้นว่างได้)"
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+          </div>
+        </div>
+
+        <div id="step1Error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700"></div>
+
+        <div class="pt-2 flex justify-end">
+          <button type="button" id="toStep2"
+            class="btn-action w-full sm:w-auto bg-forest-dark hover:bg-forest-mid text-white font-display font-bold px-6 py-3.5 rounded-2xl text-sm shadow-sm cursor-pointer">
+            ถัดไป: ค่าลงทะเบียนและภัตตาหาร &gt;
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="step2" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-[#d9e2dc] space-y-5">
+        <div class="space-y-2.5">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 2: ค่าลงทะเบียนและบริจาคถวายภัตตาหาร</h2>
+          <div class="rounded-2xl bg-reunion-goldSoft border border-reunion-goldBorder px-4 py-3 text-amber-950 font-semibold text-xs sm:text-sm leading-relaxed">
+            ค่าลงทะเบียน 700 บาท และร่วมบริจาคถวายภัตตาหาร ณ อาคารหอฉัน ชั้น 2 มจร. ตามศรัทธา
+          </div>
+        </div>
+
+        <!-- Bank Box -->
+        <div class="bg-[#fffaf0] border border-reunion-goldBorder rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5 text-xs sm:text-sm text-gray-800">
+            <div class="font-display font-bold text-forest-dark text-sm sm:text-base">● ธนาคารกสิกรไทย สาขาเซ็นทรัลลาดพร้าว</div>
+            <div class="leading-relaxed">
+              <strong>ชื่อบัญชี:</strong> ชมรมพุทธจิตวิทยา (ชมรมพุทธจิตวิทยา มจร โดย นาง อภัทร เบ็ญจวรโชติ และ นาง ทิพย์วรินทร ศิริกุลธราสกุล และ น.ส. วิไล ถาวรสุวรรณ)
+            </div>
+            <div class="pt-1">
+              <div class="text-xs text-gray-500">เลขที่บัญชี</div>
+              <div id="accountNumber" class="font-display font-extrabold text-xl text-forest-dark tracking-wide">216-2-37906-5</div>
+            </div>
+          </div>
+          <button type="button" id="btnCopyAcct"
+            class="btn-action bg-reunion-gold hover:bg-amber-500 text-gray-900 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer shrink-0 shadow-sm">
+            คัดลอกเลขบัญชี
+          </button>
+        </div>
+
+        <!-- Mandatory Registration Fee Status (no pre-selected option) -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-800">
+            สถานะการโอนค่าลงทะเบียนเข้าร่วมงาน 700 บาท <span class="text-red-600">*</span>
+            <span class="ml-1.5 inline-block text-xs font-bold text-forest-dark bg-forest-soft border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              กรุณาเลือก 1 ตัวเลือก
+            </span>
+          </label>
+          <div class="space-y-2">
+            <label class="choice-card flex items-center gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="regFeeStatus" value="โอนแล้ว" class="w-4 h-4 shrink-0" />
+              <span class="text-sm font-medium text-gray-800">โอนแล้ว</span>
+            </label>
+            <label class="choice-card flex items-center gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="regFeeStatus" value="โอนพร้อมเงินบริจาค" class="w-4 h-4 shrink-0" />
+              <span class="text-sm font-medium text-gray-800">โอนพร้อมเงินบริจาค</span>
+            </label>
+          </div>
+
+          <!-- Dynamic payment guidance for โอนพร้อมเงินบริจาค -->
+          <div id="paymentGuidanceBox" class="hidden rounded-2xl border px-4 py-3 text-xs sm:text-sm leading-relaxed mt-2"></div>
+        </div>
+
+        <!-- Meal Donation -->
+        <div class="space-y-3">
+          <label class="block text-sm font-semibold text-gray-800">
+            ยอดบริจาคถวายภัตตาหารตามศรัทธา (ณ อาคารหอฉัน ชั้น 2 มจร.)
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="choice-card flex items-center gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="mealDonationChoice" value="no" checked class="w-4 h-4 shrink-0" />
+              <span class="text-sm font-medium text-gray-800">ไม่ร่วมบริจาค</span>
+            </label>
+            <label class="choice-card flex items-center gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="mealDonationChoice" value="yes" class="w-4 h-4 shrink-0" />
+              <span class="text-sm font-medium text-gray-800">ร่วมบริจาคตามศรัทธา</span>
+            </label>
+          </div>
+
+          <div id="mealDonationAmountWrap" class="hidden pt-1 space-y-1.5">
+            <label for="mealDonationAmount" class="block text-xs sm:text-sm font-semibold text-gray-700">
+              ระบุยอดเงินบริจาคถวายภัตตาหาร (บาท) <span class="text-red-600">*</span>
+            </label>
+            <input type="number" id="mealDonationAmount" min="0" step="1" value="0" placeholder="เช่น 300"
+              class="w-full sm:w-72 rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+            <p id="donationAmountWarning" class="hidden text-xs font-semibold text-amber-800 bg-reunion-goldSoft border border-reunion-goldBorder rounded-xl px-3 py-2">
+              คำเตือน: คุณเลือก “ร่วมบริจาคตามศรัทธา” แต่ยอดบริจาคยังเป็น 0 บาท กรุณาระบุยอดเงินบริจาคมากกว่า 0 บาท (หรือเลือก “ไม่ร่วมบริจาค”)
+            </p>
+          </div>
+
+          <div class="bg-forest-soft border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="font-display font-bold text-forest-dark text-sm sm:text-base">รวมยอดเงินค่าลงทะเบียนและเงินบริจาค</div>
+              <div id="totalBreakdown" class="text-xs text-gray-600 mt-0.5">ค่าลงทะเบียน 700 บาท + บริจาคภัตตาหาร 0 บาท</div>
+            </div>
+            <div id="totalAmount" class="font-display font-extrabold text-xl sm:text-2xl text-forest-dark">700 บาท</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-sm font-semibold text-gray-800">ข้อมูลการโอนเงิน (ดูจากสลิป) <span class="text-red-600">*</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="transferDate" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">วันที่โอน</label>
+              <input type="date" id="transferDate" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+            </div>
+            <div>
+              <label for="transferTime" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">เวลาที่โอน</label>
+              <input type="time" id="transferTime" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+            </div>
+            <div>
+              <label for="transferLast4" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">เลข 4 ตัวท้ายบัญชีที่โอนมา</label>
+              <input type="text" id="transferLast4" inputmode="numeric" maxlength="4" placeholder="เช่น 1234" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+            </div>
+          </div>
+        </div>
+
+        <div id="step2Error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700"></div>
+
+        <div class="pt-2 flex flex-col-reverse sm:flex-row justify-between gap-3">
+          <button type="button" id="backToStep1"
+            class="btn-action w-full sm:w-auto bg-gray-100 hover:bg-gray-200 text-gray-700 font-display font-semibold px-6 py-3.5 rounded-2xl text-sm cursor-pointer">
+            &lt; ย้อนกลับ
+          </button>
+          <button type="button" id="toStep3"
+            class="btn-action w-full sm:w-auto bg-forest-dark hover:bg-forest-mid text-white font-display font-bold px-6 py-3.5 rounded-2xl text-sm shadow-sm cursor-pointer">
+            ถัดไป: ร่วมบริจาคสิ่งของ &gt;
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="step3" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-[#d9e2dc] space-y-5">
+        <div class="space-y-1">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 3: ร่วมบริจาคสิ่งของ (ศูนย์ฯ วาสนะเวศม์)</h2>
+          <p class="text-xs sm:text-sm text-gray-500">ร่วมแบ่งปันน้ำใจแก่ผู้สูงอายุ ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา</p>
+        </div>
+
+        <!-- Center Info & 13 Items -->
+        <div class="bg-[#f4f9f6] border border-emerald-200/90 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-gray-800 leading-relaxed">
+          <div class="font-display font-bold text-sm sm:text-base text-forest-dark">
+            ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จังหวัดพระนครศรีอยุธยา
+          </div>
+          <div>หมู่ที่ 2 ตำบลบ่อโพง อำเภอนครหลวง จังหวัดพระนครศรีอยุธยา 13260 โทร. 062 6160880 (คุณสิทธิศักดิ์)</div>
+          <div>
+            <strong>ข้อมูลเบื้องต้น:</strong> ผู้สูงอายุในการดูแลในปัจจุบัน จำนวน 190 คน แบ่งเป็นชาย 69 คน หญิง 121 คน แบ่งผู้สูงอายุเป็น 3 กลุ่ม 1) ผู้ที่ดูแลตัวเองได้ 2) ต้องช่วยเหลือบางอย่าง และ 3) ติดเตียง
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-display font-bold text-gray-900">รายการความจำเป็น 13 รายการ</div>
+            <ol class="list-decimal list-inside space-y-1.5 pl-1">
+              <li>พัดลมโคจร (พัดลมติดฝาผนัง) ขนาด 15-18 นิ้ว สำหรับผู้สูงอายุติดเตียง จำนวน 5-10 ตัว หรือพัดลมตั้งพื้นทุกขนาด 5-10 ตัว</li>
+              <li>กล้องวงจรปิด เพื่อติดตั้งในพื้นที่ส่วนกลาง (พื้นที่ผู้สูงอายุพักผ่อนหรือทำกิจกรรมร่วมกัน) เพื่อการช่วยเหลือได้ทันท่วงที หากเกิดเหตุการณ์ไม่คาดคิด เช่น การหกล้ม อาการโรคกำเริบแบบปัจจุบันทันด่วน เป็นต้น</li>
+              <li>ไม้กวาดแข็ง/อ่อน สำหรับให้พี่เลี้ยงใช้กวาดทำความสะอาดพื้น</li>
+              <li>น้ำยาถูพื้น น้ำยาล้างห้องน้ำ ไม้ถูพื้น</li>
+              <li>สบู่ ยาสีฟัน แชมพูสระผม ผงซักฟอก สำหรับแจกให้ผู้สูงอายุใช้ส่วนตัว (ไม่ควรเป็นชิ้นใหญ่ หรือปริมาณรวมเป็นกล่องใหญ่หรือเป็นแกลลอน เพราะจะยุ่งยากในการจัดแบ่งให้แต่ละคน ควรปริมาณพอเหมาะสำหรับการใช้หมดภายใน 1 เดือน)</li>
+              <li>เครื่องปรุงอาหาร เช่น น้ำมันพืช น้ำปลา ซอสปรุงรส น้ำตาล เครื่องปรุงรส เป็นต้น</li>
+              <li>ขนม นมกล่อง น้ำผลไม้กล่อง พร้อมแจกให้ผู้สูงอายุ</li>
+              <li>เก้าอี้พลาสติก สำหรับนั่งอาบน้ำในห้องน้ำ มีที่พักแขน</li>
+              <li>หลอดไฟฟ้า LED หลอดขั้ว E-27 (ไฟดาวน์ไลท์/ไฟฝ้าเพดาน) จำนวน 100-150 หลอด / หลอดไฟนีออน LED หลอดยาว จำนวน 30-50 หลอด</li>
+              <li>อุปกรณ์ศิลปะ เพื่อกิจกรรมศิลปะบำบัด เช่น ดินน้ำมัน ดินญี่ปุ่น ปูนพลาสเตอร์ สีน้ำ ดินสอสี กระดาษวาดเขียน เป็นต้น</li>
+              <li>เสื้อผู้สูงอายุ เช่น เสื้อคอกระเช้า เสื้อกุยเฮง เป็นต้น คละขนาด ทั้งชาย/หญิง</li>
+              <li>ชุดชั้นใน (เสื้อใน/กางเกงใน) คละขนาด ทั้งชาย/หญิง</li>
+              <li>ยาสามัญประจำบ้าน โดยเฉพาะยาลม ยาดม ยาหม่อง ยาแก้เชื้อรา เป็นต้น</li>
+            </ol>
+          </div>
+          <div class="pt-1 font-bold text-orange-800">
+            สิ่งที่มีแล้ว ไม่ขาดแคลน หรือได้งบประมาณจากรัฐในการจัดซื้อแล้ว เช่น แพมเพอร์ส เป็นต้น
+          </div>
+          <div class="text-xs text-gray-600">
+            * สามารถทำกิจกรรมในห้องประชุมใหญ่ เช่น พบปะ พูดคุย ทำกิจกรรมสันทนาการ เป็นต้น ประมาณ 1-1.30 ชั่วโมง (ผู้สูงอายุที่สามารถเข้าร่วมกิจกรรมได้ ประมาณ 30-50 คน)
+          </div>
+        </div>
+
+        <!-- Item Donation Choices -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-800">ความประสงค์ในการร่วมบริจาคสิ่งของ</label>
+          <div class="space-y-2">
+            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="itemDonation" value="ไม่ร่วมบริจาคสิ่งของ" checked class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">ไม่ร่วมบริจาคสิ่งของ</span>
+            </label>
+            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="itemDonation" value="นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570</span>
+            </label>
+            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="itemDonation" value="จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ภายใน 22 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ภายใน 22 มกราคม 2570</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Advance Shipping Address Box -->
+        <div class="bg-[#f8faf8] border border-[#d9e2dc] rounded-2xl p-4 sm:p-5 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="font-display font-bold text-xs sm:text-sm text-forest-dark">
+              ที่อยู่จัดส่งล่วงหน้า (คุณกนกวรรณ / น้องเดียร์)
+            </span>
+            <button type="button" id="btnCopyAddr"
+              class="btn-action bg-gray-100 hover:bg-gray-200 text-gray-800 font-display font-semibold text-xs px-3.5 py-2 rounded-xl cursor-pointer shrink-0">
+              คัดลอกที่อยู่
+            </button>
+          </div>
+          <div class="text-xs sm:text-sm text-gray-800 leading-relaxed space-y-1">
+            <div><strong>จัดส่งถึง: คุณกนกวรรณ (น้องเดียร์)</strong></div>
+            <div>ภาควิชาจิตวิทยา คณะมนุษยศาสตร์ มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย เลขที่ 79 หมู่ที่ 1 ถนนพหลโยธิน หลักกิโลเมตรที่ 55 ตำบลลำไทร อำเภอวังน้อย จังหวัดพระนครศรีอยุธยา 13170</div>
+            <div class="text-forest-dark font-semibold">(ภายใน 22 มกราคม 2570)</div>
+          </div>
+        </div>
+
+        <!-- High-Contrast Pre-submission Review Box -->
+        <div id="preReviewBox" class="bg-reunion-goldSoft/65 border-2 border-forest-dark rounded-2xl overflow-hidden shadow-sm">
+          <div class="bg-forest-dark text-white px-4 sm:px-5 py-3 flex items-center justify-between gap-2 border-b-2 border-reunion-gold">
+            <div class="font-display font-bold text-sm sm:text-base tracking-wide">
+              ตรวจสอบข้อมูลเบื้องต้นก่อนกดยืนยันการลงทะเบียน
+            </div>
+            <span class="inline-block bg-reunion-gold text-gray-900 text-[11px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0">
+              กรุณาตรวจทาน
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 divide-y divide-reunion-goldBorder text-xs sm:text-sm text-gray-900">
+            <div class="py-1.5"><strong class="text-forest-dark">ชื่อ-นามสกุล / ฉายา:</strong> <span id="revName">-</span></div>
+            <div class="py-1.5"><strong class="text-forest-dark">รุ่นที่ศึกษา/สถานะ:</strong> <span id="revCohort">-</span></div>
+            <div class="py-1.5"><strong class="text-forest-dark">โทรศัพท์ / ไอดีไลน์:</strong> <span id="revContact">-</span></div>
+            <div class="py-1.5"><strong class="text-forest-dark">ช่วงเวลาที่เข้าร่วม:</strong> <span id="revSessions">-</span></div>
+            <div class="py-1.5"><strong class="text-forest-dark">อาหารที่แพ้หรือไม่รับประทาน:</strong> <span id="revAllergy">-</span></div>
+            <div class="py-1.5"><strong class="text-forest-dark">สถานะการโอนและยอดรวม:</strong> <span id="revPayment">-</span></div>
+            <div class="py-1.5"><strong class="text-forest-dark">การร่วมบริจาคสิ่งของ:</strong> <span id="revItemDonation">-</span></div>
+          </div>
+        </div>
+
+        <!-- PDPA Consent -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+          <div class="font-display font-bold text-xs sm:text-sm text-forest-dark">การคุ้มครองข้อมูลส่วนบุคคล (PDPA)</div>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" id="pdpaConsent" class="mt-0.5 w-4 h-4 shrink-0" />
+            <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+              ข้าพเจ้ายินยอมให้ชมรมพุทธจิตวิทยา มจร. เก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลที่กรอกในแบบฟอร์มนี้ เพื่อวัตถุประสงค์ในการลงทะเบียนเข้าร่วมงาน การประสานงาน การตรวจสอบยอดเงิน และการสรุปสถิติสำหรับงานคืนสู่เหย้า ชพจ.มจร. 2570 เท่านั้น ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) <span class="text-red-600 font-bold">*</span>
+            </span>
+          </label>
+        </div>
+
+        <div id="step3Error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700"></div>
+
+        <!-- Step 3 Navigation Actions (hidden immediately upon submit) -->
+        <div id="step3NavActions" class="pt-2 flex flex-col-reverse sm:flex-row justify-between gap-3">
+          <button type="button" id="backToStep2"
+            class="btn-action w-full sm:w-auto bg-gray-100 hover:bg-gray-200 text-gray-700 font-display font-semibold px-6 py-3.5 rounded-2xl text-sm cursor-pointer">
+            &lt; ย้อนกลับ
+          </button>
+          <button type="button" id="btnSubmitForm"
+            class="btn-action w-full sm:w-auto bg-forest-dark hover:bg-forest-mid text-white font-display font-bold px-7 py-3.5 rounded-2xl text-sm shadow-sm cursor-pointer">
+            ยืนยันการลงทะเบียน
+          </button>
+        </div>
+
+        <!-- Instant Confirmation Card -->
+        <div id="confirmationCard" class="hidden bg-forest-soft border-2 border-forest-dark rounded-2xl p-4 sm:p-6 space-y-3 mt-4">
+          <div id="confirmHeading" class="font-display font-extrabold text-lg sm:text-xl text-forest-dark">
+            ลงทะเบียนสำเร็จแล้ว
+          </div>
+          <div id="confirmStatusNote" class="rounded-xl bg-reunion-goldSoft border border-reunion-goldBorder px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-amber-950">
+            แคปหน้าจอนี้เก็บไว้เป็นหลักฐานการลงทะเบียนงานคืนสู่เหย้า ชพจ.มจร. 2570 ได้เลยครับ
+          </div>
+          <div class="divide-y divide-emerald-200/80 text-xs sm:text-sm text-gray-800">
+            <div class="py-2"><strong>ชื่อ-นามสกุล / ฉายา:</strong> <span id="sumName"></span></div>
+            <div class="py-2"><strong>รุ่นที่ศึกษา/สถานะ:</strong> <span id="sumCohort"></span></div>
+            <div class="py-2"><strong>โทรศัพท์ / ไอดีไลน์:</strong> <span id="sumContact"></span></div>
+            <div class="py-2"><strong>ช่วงเวลาที่เข้าร่วม:</strong> <span id="sumSessions"></span></div>
+            <div class="py-2"><strong>สถานะค่าลงทะเบียนและยอดรวม:</strong> <span id="sumPayment"></span></div>
+            <div class="py-2"><strong>การร่วมบริจาคสิ่งของ:</strong> <span id="sumItemDonation"></span></div>
+            <div class="py-2"><strong>เวลาที่ทำรายการ:</strong> <span id="sumTimestamp"></span></div>
+          </div>
+          <div class="pt-2">
+            <button type="button" id="btnNewRegistration"
+              class="btn-action bg-white hover:bg-gray-50 border border-forest-dark text-forest-dark font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+              ลงทะเบียนเพิ่มอีกคน
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Staff View -->
+    <section id="staffView" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-[#d9e2dc] space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">โหมดทีมงาน • สรุปยอดและรายชื่อ</h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-0.5">ตั้งค่าลิงก์ Google Apps Script ดึงข้อมูลล่าสุด และส่งออกไฟล์ CSV (UTF-8 BOM)</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnSyncSheets"
+            class="btn-action bg-forest-dark hover:bg-forest-mid text-white font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+            ดึงข้อมูลล่าสุดจาก Google Sheets
+          </button>
+          <button type="button" id="btnExportCsv"
+            class="btn-action bg-reunion-gold hover:bg-amber-500 text-gray-900 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+            ส่งออก CSV (UTF-8 BOM)
+          </button>
+          <button type="button" id="btnExitStaff"
+            class="btn-action bg-gray-100 hover:bg-gray-200 text-gray-800 font-display font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+            ออกจากโหมดทีมงาน
+          </button>
+        </div>
+      </div>
+
+      <!-- Script URL Configuration -->
+      <div class="bg-[#f8faf9] border border-[#d9e2dc] rounded-2xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="scriptUrlInput" class="font-display font-bold text-xs sm:text-sm text-gray-800">
+            ตั้งค่าลิงก์ Google Apps Script (/exec)
+          </label>
+          <span id="scriptStatusBadge" class="text-xs font-bold text-forest-dark bg-forest-soft px-3 py-1 rounded-full">
+            กำลังใช้ลิงก์เริ่มต้น (เฉพาะเบราว์เซอร์/เครื่องนี้)
+          </span>
+        </div>
+        <p class="text-xs text-gray-500">
+          การตั้งค่าลิงก์ /exec จะถูกบันทึกไว้ในเบราว์เซอร์หรืออุปกรณ์ที่ใช้งานปัจจุบันเท่านั้น
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"
+            class="flex-1 rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+          <button type="button" id="btnSaveScriptUrl"
+            class="btn-action bg-forest-dark hover:bg-forest-mid text-white font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer shrink-0">
+            บันทึกลิงก์ /exec
+          </button>
+        </div>
+      </div>
+
+      <div id="staffSyncMessage" class="text-xs sm:text-sm text-gray-600"></div>
+
+      <!-- Primary Summary Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-[#fafbfa] border border-[#d9e2dc] rounded-2xl p-4 text-center">
+          <div id="statTotalCount" class="font-display text-2xl font-extrabold text-forest-dark">0</div>
+          <div class="text-xs text-gray-500 mt-0.5">จำนวนผู้ลงทะเบียน</div>
+        </div>
+        <div class="bg-[#fafbfa] border border-[#d9e2dc] rounded-2xl p-4 text-center">
+          <div id="statRegSum" class="font-display text-2xl font-extrabold text-forest-dark">0</div>
+          <div class="text-xs text-gray-500 mt-0.5">ยอดค่าลงทะเบียนรวม (บาท)</div>
+        </div>
+        <div class="bg-[#fafbfa] border border-[#d9e2dc] rounded-2xl p-4 text-center">
+          <div id="statDonationSum" class="font-display text-2xl font-extrabold text-forest-dark">0</div>
+          <div class="text-xs text-gray-500 mt-0.5">ยอดบริจาครวม (บาท)</div>
+        </div>
+      </div>
+
+      <!-- Session & Food Allergy / Special Diet Sub-stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-forest-soft/60 border border-emerald-200/80 rounded-2xl p-3 text-center">
+          <div id="statSession1" class="font-display text-lg font-extrabold text-forest-dark">0</div>
+          <div class="text-[11px] sm:text-xs text-gray-600">ช่วง 1 (09.00-12.00 น.)</div>
+        </div>
+        <div class="bg-forest-soft/60 border border-emerald-200/80 rounded-2xl p-3 text-center">
+          <div id="statSession2" class="font-display text-lg font-extrabold text-forest-dark">0</div>
+          <div class="text-[11px] sm:text-xs text-gray-600">ช่วง 2 (13.30-15.00 น.)</div>
+        </div>
+        <div class="bg-forest-soft/60 border border-emerald-200/80 rounded-2xl p-3 text-center">
+          <div id="statSession3" class="font-display text-lg font-extrabold text-forest-dark">0</div>
+          <div class="text-[11px] sm:text-xs text-gray-600">ช่วง 3 (17.00-21.30 น.)</div>
+        </div>
+        <div class="bg-reunion-goldSoft/70 border border-reunion-goldBorder rounded-2xl p-3 text-center">
+          <div id="statFoodNote" class="font-display text-lg font-extrabold text-amber-900">0</div>
+          <div class="text-[11px] sm:text-xs text-amber-900/85">แพ้อาหาร / อาหารพิเศษ</div>
+        </div>
+      </div>
+
+      <!-- Live Filter Input -->
+      <div>
+        <input type="text" id="staffSearch" placeholder="ค้นหา/กรองรายชื่อ เบอร์โทร ไอดีไลน์ รุ่น หรืออาหาร..."
+          class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+      </div>
+
+      <!-- 11-Column Registrations Table -->
+      <div class="overflow-x-auto border border-[#d9e2dc] rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[1300px]">
+          <thead class="bg-forest-dark text-white">
+            <tr>
+              <th class="px-3 py-3 font-display font-semibold">#</th>
+              <th class="px-3 py-3 font-display font-semibold">ชื่อ-นามสกุล</th>
+              <th class="px-3 py-3 font-display font-semibold">รุ่น/สถานะ</th>
+              <th class="px-3 py-3 font-display font-semibold">โทรศัพท์</th>
+              <th class="px-3 py-3 font-display font-semibold">ไอดีไลน์</th>
+              <th class="px-3 py-3 font-display font-semibold">ช่วงเวลา</th>
+              <th class="px-3 py-3 font-display font-semibold">อาหารที่แพ้</th>
+              <th class="px-3 py-3 font-display font-semibold">สถานะโอน</th>
+              <th class="px-3 py-3 font-display font-semibold">วันที่โอน</th>
+              <th class="px-3 py-3 font-display font-semibold">เวลาโอน</th>
+              <th class="px-3 py-3 font-display font-semibold">เลข 4 ตัวท้าย</th>
+              <th class="px-3 py-3 font-display font-semibold">ยอดบริจาค</th>
+              <th class="px-3 py-3 font-display font-semibold">บริจาคสิ่งของ</th>
+            </tr>
+          </thead>
+          <tbody id="staffTableBody" class="divide-y divide-gray-200 bg-white">
+            <tr>
+              <td colspan="13" class="px-4 py-6 text-center text-gray-500">ไม่พบข้อมูลผู้ลงทะเบียน</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-6 px-4 text-center text-xs text-gray-500">
+    ชมรมพุทธจิตวิทยา มจร. ร่วมกับหลักสูตรสาขาวิชาพุทธจิตวิทยา • งานคืนสู่เหย้า ชพจ.มจร. 2570 (วันเสาร์ที่ 23 มกราคม 2570)
+  </footer>
+
+  <!-- Notice Modal -->
+  <div id="noticeModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-xl border border-[#d9e2dc] space-y-4 text-center">
+      <div id="noticeText" class="text-sm sm:text-base font-medium text-gray-800 leading-relaxed"></div>
+      <button type="button" id="btnCloseNotice"
+        class="btn-action w-full bg-forest-dark hover:bg-forest-mid text-white font-display font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+        ตกลง
+      </button>
+    </div>
+  </div>
+
+  <!-- Staff PIN Modal -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-xl border border-[#d9e2dc] space-y-4">
+      <div class="text-center space-y-1">
+        <h3 class="font-display text-lg font-bold text-forest-dark">เข้าสู่โหมดทีมงาน</h3>
+        <p class="text-xs sm:text-sm text-gray-500">กรุณากรอกรหัส PIN สำหรับทีมงาน</p>
+      </div>
+      <div>
+        <input type="password" id="staffPinInput" inputmode="text" maxlength="40" placeholder="กรอกรหัสทีมงาน"
+          class="w-full rounded-xl border border-gray-300 px-4 py-3 text-center text-base tracking-widest focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+        <p id="pinErrorMsg" class="hidden text-xs font-semibold text-red-600 text-center mt-1.5">รหัส PIN ไม่ถูกต้อง</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="btnCancelPin"
+          class="btn-action bg-gray-100 hover:bg-gray-200 text-gray-700 font-display font-semibold py-2.5 rounded-xl text-sm cursor-pointer">
+          ยกเลิก
+        </button>
+        <button type="button" id="btnConfirmPin"
+          class="btn-action bg-forest-dark hover:bg-forest-mid text-white font-display font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+          ยืนยัน
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Configuration constants
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8UVzW4aKyfjXNvSVpmop4hKlHWWBtt8OzXUifYZPT9h2qGG8eSrxH86i8Sm2UYIk2dg/exec";
+      const SCRIPT_URL_STORAGE_KEY = "mcu_bp_reunion_2570_script_url_v1";
+      const LOCAL_STORAGE_KEY = "mcu_bp_reunion_2570_records_v1";
+      const BASE_FEE = 700;
+
+      // State
+      let recordsCache = [];
+      let isStaffUnlocked = false;
+      let currentStep = 1;
+      let staffPin = "";
+      let pendingSubmissionId = "";
+
+      function newSubmissionId() {
+        try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+        return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      }
+
+      async function fetchStaffRows(pin) {
+        const res = await fetch(getScriptUrl(), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "list", pin: pin })
+        });
+        return await res.json();
+      }
+
+      function lockStaff() {
+        isStaffUnlocked = false;
+        staffPin = "";
+        recordsCache = [];
+        updateStaffBadgeCount(0);
+        $("staffView").classList.add("hidden");
+        $("registrationView").classList.remove("hidden");
+      }
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      // Custom modal message box (never uses alert/confirm)
+      function showNotice(message) {
+        try {
+          $("noticeText").textContent = String(message || "");
+          $("noticeModal").classList.remove("hidden");
+        } catch (err) {
+          console.error("Error displaying notice:", err);
+        }
+      }
+
+      function hideNotice() {
+        $("noticeModal").classList.add("hidden");
+      }
+
+      // Copy utility with execCommand fallback for iframe/restricted environments
+      function copyText(text, doneMessage) {
+        try {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          showNotice(doneMessage);
+        } catch (err) {
+          showNotice("ไม่สามารถคัดลอกได้ กรุณาคัดลอกข้อความด้วยตนเองครับ");
+        }
+      }
+
+      // Browser-scoped custom script URL getter/setter
+      function getScriptUrl() {
+        try {
+          const saved = localStorage.getItem(SCRIPT_URL_STORAGE_KEY);
+          return saved && saved.trim() ? saved.trim() : SCRIPT_URL;
+        } catch (err) {
+          return SCRIPT_URL;
+        }
+      }
+
+      function hasCustomScriptUrl() {
+        try {
+          const saved = localStorage.getItem(SCRIPT_URL_STORAGE_KEY);
+          return Boolean(saved && saved.trim());
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function updateScriptUrlBadge() {
+        $("scriptUrlInput").value = getScriptUrl();
+        if (hasCustomScriptUrl()) {
+          $("scriptStatusBadge").textContent = "กำลังใช้ลิงก์ที่ตั้งค่าเอง (เฉพาะเบราว์เซอร์/เครื่องนี้)";
+        } else {
+          $("scriptStatusBadge").textContent = "กำลังใช้ลิงก์เริ่มต้น (เฉพาะเบราว์เซอร์/เครื่องนี้)";
+        }
+      }
+
+      function saveScriptUrl(url) {
+        const clean = String(url || "").trim();
+        if (!clean.startsWith("https://script.google.com/macros/s/")) {
+          showNotice("กรุณากรอกลิงก์ Google Apps Script ที่ขึ้นต้นด้วย https://script.google.com/macros/s/ ครับ");
+          return false;
+        }
+        try {
+          localStorage.setItem(SCRIPT_URL_STORAGE_KEY, clean);
+        } catch (err) {
+          console.warn("Failed saving script URL:", err);
+        }
+        updateScriptUrlBadge();
+        return true;
+      }
+
+      // Local backup records helper
+      function loadLocalRecords() {
+        try {
+          const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveLocalRecords(list) {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+        } catch (err) {
+          console.warn("Failed saving local records:", err);
+        }
+      }
+
+      function updateStaffBadgeCount(count) {
+        const n = Math.max(0, Number(count) || 0);
+        $("staffBadgeCount").textContent = String(n);
+        $("staffBadgeCount").style.display = isStaffUnlocked ? "inline-flex" : "none";
+      }
+
+      // Step navigation
+      function goToStep(stepNumber) {
+        currentStep = stepNumber;
+        [1, 2, 3].forEach((n) => {
+          $("step" + n).classList.toggle("hidden", n !== stepNumber);
+          const btn = $("tabBtn" + n);
+          if (n === stepNumber) {
+            btn.className = "py-2.5 px-3 rounded-2xl border border-forest-dark bg-forest-soft text-forest-dark font-display font-bold cursor-pointer";
+          } else {
+            btn.className = "py-2.5 px-3 rounded-2xl border border-[#d9e2dc] bg-white text-gray-500 font-display font-semibold cursor-pointer";
+          }
+        });
+
+        const meta = {
+          1: ["ขั้นตอนที่ 1 จาก 3: ข้อมูลผู้ลงทะเบียนและช่วงเวลา", "33%"],
+          2: ["ขั้นตอนที่ 2 จาก 3: ค่าลงทะเบียนและบริจาคถวายภัตตาหาร", "66%"],
+          3: ["ขั้นตอนที่ 3 จาก 3: ร่วมบริจาคสิ่งของและยืนยันข้อมูล", "100%"]
+        };
+        $("progressLabel").textContent = meta[stepNumber][0];
+        $("progressPercent").textContent = meta[stepNumber][1];
+        $("progressBar").style.width = meta[stepNumber][1];
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function getMealDonationAmount() {
+        const choice = document.querySelector('input[name="mealDonationChoice"]:checked')?.value || "no";
+        if (choice !== "yes") return 0;
+        const val = Number($("mealDonationAmount").value || 0);
+        return Number.isFinite(val) && val > 0 ? Math.floor(val) : 0;
+      }
+
+      function isDonationChoiceYes() {
+        return document.querySelector('input[name="mealDonationChoice"]:checked')?.value === "yes";
+      }
+
+      function updateDonationWarning() {
+        const isYes = isDonationChoiceYes();
+        const amount = getMealDonationAmount();
+        const warnEl = $("donationAmountWarning");
+        if (isYes && amount <= 0) {
+          warnEl.classList.remove("hidden");
+        } else {
+          warnEl.classList.add("hidden");
+        }
+      }
+
+      function updatePaymentGuidance() {
+        const status = document.querySelector('input[name="regFeeStatus"]:checked')?.value || "";
+        const box = $("paymentGuidanceBox");
+        if (status === "โอนพร้อมเงินบริจาค") {
+          box.className = "rounded-2xl border border-emerald-200 bg-forest-soft px-4 py-3 text-xs sm:text-sm text-forest-dark leading-relaxed mt-2";
+          box.innerHTML =
+            "<strong>คำแนะนำสำหรับผู้เลือก “โอนพร้อมเงินบริจาค”:</strong> กรุณาโอนยอดรวม (ค่าลงทะเบียน 700 บาท + ยอดร่วมบริจาคถวายภัตตาหารตามศรัทธา) เข้าบัญชี <strong>216-2-37906-5</strong> ในรายการเดียว และกรอกวันที่ เวลา และเลข 4 ตัวท้ายบัญชีที่โอนด้านล่าง พร้อมเก็บสลิปไว้ยืนยันกับทีมงานครับ";
+          box.classList.remove("hidden");
+        } else {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+        }
+      }
+
+      function updateFeeSummary() {
+        const donation = getMealDonationAmount();
+        const total = BASE_FEE + donation;
+        $("totalBreakdown").textContent =
+          "ค่าลงทะเบียน " + BASE_FEE.toLocaleString("th-TH") + " บาท + บริจาคภัตตาหาร " + donation.toLocaleString("th-TH") + " บาท";
+        $("totalAmount").textContent = total.toLocaleString("th-TH") + " บาท";
+        updateDonationWarning();
+      }
+
+      // Phone validation helper (Thai mobile / landline digits 9-10 digits)
+      function isValidPhone(rawPhone) {
+        const digits = String(rawPhone || "").replace(/\D/g, "");
+        return digits.length >= 9 && digits.length <= 10;
+      }
+
+      function validateStep1() {
+        const fullName = $("fullName").value.trim();
+        const phone = $("phone").value.trim();
+        const lineId = $("lineId").value.trim();
+        const cohort = $("cohort").value.trim();
+        const sessions = Array.from(document.querySelectorAll('input[name="session"]:checked')).map((el) => el.value);
+
+        const errEl = $("step1Error");
+        if (!fullName || !phone || !lineId || !cohort || sessions.length === 0) {
+          errEl.textContent = "กรุณากรอก ชื่อ-นามสกุล / ฉายา โทรศัพท์ ไอดีไลน์ เลือกรุ่นที่ศึกษา/สถานะ และเลือกช่วงเวลาที่เข้าร่วมงานอย่างน้อย 1 ช่วงครับ";
+          errEl.classList.remove("hidden");
+          return false;
+        }
+
+        if (!isValidPhone(phone)) {
+          errEl.textContent = "กรุณากรอกหมายเลขโทรศัพท์ให้ถูกต้อง (ตัวเลข 9-10 หลัก เช่น 081-234-5678) ครับ";
+          errEl.classList.remove("hidden");
+          return false;
+        }
+
+        errEl.classList.add("hidden");
+        return true;
+      }
+
+      function validateStep2() {
+        const regFeeStatus = document.querySelector('input[name="regFeeStatus"]:checked')?.value || "";
+        const errEl = $("step2Error");
+
+        if (!regFeeStatus) {
+          errEl.textContent = "กรุณาเลือก “สถานะการโอนค่าลงทะเบียนเข้าร่วมงาน 700 บาท” (โอนแล้ว หรือ โอนพร้อมเงินบริจาค) ก่อนดำเนินการต่อครับ";
+          errEl.classList.remove("hidden");
+          return false;
+        }
+
+        if (isDonationChoiceYes() && getMealDonationAmount() <= 0) {
+          errEl.textContent = "คุณเลือก “ร่วมบริจาคตามศรัทธา” กรุณาระบุยอดเงินบริจาคมากกว่า 0 บาท หรือเปลี่ยนเป็น “ไม่ร่วมบริจาค” ครับ";
+          errEl.classList.remove("hidden");
+          updateDonationWarning();
+          return false;
+        }
+
+        if (regFeeStatus === "โอนพร้อมเงินบริจาค" && getMealDonationAmount() <= 0) {
+          errEl.textContent = "คุณเลือก “โอนพร้อมเงินบริจาค” กรุณาเลือก “ร่วมบริจาคตามศรัทธา” และระบุยอดเงินครับ";
+          errEl.classList.remove("hidden");
+          return false;
+        }
+
+        if (!$("transferDate").value || !$("transferTime").value) {
+          errEl.textContent = "กรุณาเลือก วันที่โอน และ เวลาที่โอน ตามสลิปครับ";
+          errEl.classList.remove("hidden");
+          return false;
+        }
+
+        if (!/^\d{4}$/.test($("transferLast4").value.trim())) {
+          errEl.textContent = "กรุณากรอกเลข 4 ตัวท้ายบัญชีที่โอนมา เป็นตัวเลข 4 หลักครับ";
+          errEl.classList.remove("hidden");
+          return false;
+        }
+
+        errEl.classList.add("hidden");
+        return true;
+      }
+
+      function getTransferParts() {
+        const d = $("transferDate").value;
+        const t = $("transferTime").value;
+        let thaiDate = "";
+        if (d) {
+          const p = d.split("-");
+          thaiDate = p[2] + "/" + p[1] + "/" + (Number(p[0]) + 543);
+        }
+        return { date: thaiDate, time: t ? t.replace(":", ".") : "", last4: $("transferLast4").value.trim() };
+      }
+
+      function getTransferText() {
+        const p = getTransferParts();
+        if (!p.date || !p.time || !p.last4) return "";
+        return p.date + " เวลา " + p.time + " น. เลขท้ายบัญชี " + p.last4;
+      }
+
+      function buildPayload() {
+        const cohortBase = $("cohort").value.trim();
+        const cohortDetail = $("cohortDetail").value.trim();
+        const sessions = Array.from(document.querySelectorAll('input[name="session"]:checked'))
+          .map((el) => el.value)
+          .join(" | ");
+        const donation = getMealDonationAmount();
+        const tp = getTransferParts();
+
+        return {
+          timestamp: new Date().toISOString(),
+          fullName: $("fullName").value.trim(),
+          cohort: cohortDetail ? cohortBase + " (" + cohortDetail + ")" : cohortBase,
+          phone: $("phone").value.trim(),
+          lineId: $("lineId").value.trim(),
+          sessions: sessions,
+          foodAllergy: $("foodAllergy").value.trim() || "-",
+          regFeeStatus: document.querySelector('input[name="regFeeStatus"]:checked')?.value || "",
+          transferInfo: getTransferText() || "-",
+          transferDate: tp.date || "-",
+          transferTime: tp.time || "-",
+          transferLast4: tp.last4 || "-",
+          mealDonation: String(donation),
+          itemDonation: document.querySelector('input[name="itemDonation"]:checked')?.value || "ไม่ร่วมบริจาคสิ่งของ"
+        };
+      }
+
+      // Populate pre-submission review box in Step 3
+      function updatePreReviewBox() {
+        const p = buildPayload();
+        const donationNum = Number(p.mealDonation || 0) || 0;
+        const totalNum = BASE_FEE + donationNum;
+
+        $("revName").textContent = p.fullName || "-";
+        $("revCohort").textContent = p.cohort || "-";
+        $("revContact").textContent = (p.phone || "-") + " / " + (p.lineId || "-");
+        $("revSessions").textContent = p.sessions || "-";
+        $("revAllergy").textContent = p.foodAllergy || "-";
+        $("revPayment").textContent =
+          (p.regFeeStatus || "-") +
+          " (รวม " + totalNum.toLocaleString("th-TH") + " บาท: ค่าลงทะเบียน 700 บาท + บริจาคภัตตาหาร " + donationNum.toLocaleString("th-TH") + " บาท)" +
+          (p.transferInfo && p.transferInfo !== "-" ? " • ข้อมูลโอน: " + p.transferInfo : "");
+        $("revItemDonation").textContent = p.itemDonation || "-";
+      }
+
+      // Send once only; success is reported only when the server confirms it
+      async function sendRegistrationPost(payload) {
+        const res = await fetch(getScriptUrl(), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (res.ok && json && json.status === "success") {
+          return { mode: "readable_ok", message: json.message || "ระบบบันทึกข้อมูลเรียบร้อย" };
+        }
+        if (json && json.status === "error") {
+          return { mode: "readable_error", message: json.message || "เกิดข้อผิดพลาดจากระบบบันทึกข้อมูล" };
+        }
+        throw new Error("Unconfirmed response");
+      }
+
+      function showConfirmationCard(payload, statusResult) {
+        const donationNum = Number(payload.mealDonation || 0) || 0;
+        const totalNum = BASE_FEE + donationNum;
+        const nowText = new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
+
+        if (statusResult.mode === "readable_ok") {
+          $("confirmHeading").textContent = "ลงทะเบียนสำเร็จแล้ว — ส่งข้อมูลเรียบร้อย";
+          $("confirmStatusNote").textContent = statusResult.message + " • แคปหน้าจอนี้เก็บไว้เป็นหลักฐานได้เลยครับ";
+        } else if (statusResult.mode === "readable_error") {
+          $("confirmHeading").textContent = "แจ้งเตือนจากระบบ — กรุณาตรวจสอบข้อมูล";
+          $("confirmStatusNote").textContent = statusResult.message + " (กรุณาแคปหน้าจอและแจ้งทีมงาน)";
+        } else {
+          $("confirmHeading").textContent = "ยังยืนยันไม่ได้ว่าบันทึกสำเร็จ";
+          $("confirmStatusNote").textContent = "กรุณาตรวจอินเทอร์เน็ตแล้วกด “ยืนยันการลงทะเบียน” อีกครั้ง หากยังไม่สำเร็จ ให้แคปหน้าจอส่งทีมงาน";
+        }
+        $("step3NavActions").classList.toggle("hidden", statusResult.mode === "readable_ok");
+
+        $("sumName").textContent = payload.fullName;
+        $("sumCohort").textContent = payload.cohort;
+        $("sumContact").textContent = payload.phone + " / " + payload.lineId;
+        $("sumSessions").textContent = payload.sessions;
+        $("sumPayment").textContent =
+          payload.regFeeStatus +
+          " (รวม " + totalNum.toLocaleString("th-TH") + " บาท: ค่าลงทะเบียน 700 บาท + บริจาคภัตตาหาร " + donationNum.toLocaleString("th-TH") + " บาท)" +
+          (payload.transferInfo && payload.transferInfo !== "-" ? " • ข้อมูลโอน: " + payload.transferInfo : "");
+        $("sumItemDonation").textContent = payload.itemDonation;
+        $("sumTimestamp").textContent = nowText;
+
+        const card = $("confirmationCard");
+        card.classList.remove("hidden");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function resetFormForNextPerson() {
+        $("fullName").value = "";
+        $("phone").value = "";
+        $("lineId").value = "";
+        $("cohort").value = "";
+        $("cohortDetail").value = "";
+        document.querySelectorAll('input[name="session"]').forEach((el) => { el.checked = false; });
+        $("foodAllergy").value = "";
+        document.querySelectorAll('input[name="regFeeStatus"]').forEach((el) => { el.checked = false; });
+        updatePaymentGuidance();
+        const rMeal = document.querySelector('input[name="mealDonationChoice"][value="no"]');
+        if (rMeal) rMeal.checked = true;
+        $("mealDonationAmountWrap").classList.add("hidden");
+        $("mealDonationAmount").value = "0";
+        updateFeeSummary();
+        $("transferDate").value = "";
+        $("transferTime").value = "";
+        $("transferLast4").value = "";
+        const rItem = document.querySelector('input[name="itemDonation"][value="ไม่ร่วมบริจาคสิ่งของ"]');
+        if (rItem) rItem.checked = true;
+        $("pdpaConsent").checked = false;
+        $("step1Error").classList.add("hidden");
+        $("step2Error").classList.add("hidden");
+        $("step3Error").classList.add("hidden");
+        $("confirmationCard").classList.add("hidden");
+        $("step3NavActions").classList.remove("hidden");
+        pendingSubmissionId = "";
+        goToStep(1);
+      }
+
+      function normalizeRow(r) {
+        return {
+          fullName: String(r.fullName || "").trim(),
+          cohort: String(r.cohort || "").trim(),
+          phone: String(r.phone || "").replace(/^'/, "").trim(),
+          lineId: String(r.lineId || "").trim(),
+          sessions: String(r.sessions || "").trim(),
+          foodAllergy: String(r.foodAllergy || "-").trim(),
+          regFeeStatus: String(r.regFeeStatus || "").trim(),
+          transferDate: String(r.transferDate || "-").trim(),
+          transferTime: String(r.transferTime || "-").trim(),
+          transferLast4: String(r.transferLast4 || "-").trim(),
+          mealDonation: Number(String(r.mealDonation || "0").replace(/[^0-9.-]/g, "")) || 0,
+          itemDonation: String(r.itemDonation || "").trim()
+        };
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizePhoneDigits(phone) {
+        return String(phone || "").replace(/\D/g, "");
+      }
+
+      function hasFoodNote(foodAllergy) {
+        const clean = String(foodAllergy || "").trim();
+        if (!clean || clean === "-" || clean === "ไม่มี" || clean === "ไม่แพ้") return false;
+        return true;
+      }
+
+      function renderStaffTable() {
+        const q = ($("staffSearch").value || "").trim().toLowerCase();
+        const filtered = recordsCache.filter((row) => {
+          if (!q) return true;
+          return [
+            row.fullName,
+            row.cohort,
+            row.phone,
+            row.lineId,
+            row.sessions,
+            row.foodAllergy,
+            row.regFeeStatus,
+            row.transferDate,
+            row.transferTime,
+            row.transferLast4,
+            row.itemDonation
+          ].join(" ").toLowerCase().indexOf(q) !== -1;
+        });
+
+        // Build duplicate counters across recordsCache by normalized phone or normalized name
+        const phoneCounts = {};
+        const nameCounts = {};
+        recordsCache.forEach((r) => {
+          const pKey = normalizePhoneDigits(r.phone);
+          const nKey = String(r.fullName || "").trim().toLowerCase().replace(/\s+/g, " ");
+          if (pKey) phoneCounts[pKey] = (phoneCounts[pKey] || 0) + 1;
+          if (nKey) nameCounts[nKey] = (nameCounts[nKey] || 0) + 1;
+        });
+
+        $("statTotalCount").textContent = filtered.length.toLocaleString("th-TH");
+
+        const regSum = filtered.reduce((sum, item) => {
+          if (item.regFeeStatus.indexOf("โอนแล้ว") !== -1 || item.regFeeStatus.indexOf("โอนพร้อม") !== -1) {
+            return sum + BASE_FEE;
+          }
+          return sum;
+        }, 0);
+
+        const donationSum = filtered.reduce((sum, item) => sum + (Number(item.mealDonation) || 0), 0);
+
+        $("statRegSum").textContent = regSum.toLocaleString("th-TH");
+        $("statDonationSum").textContent = donationSum.toLocaleString("th-TH");
+
+        // Session & food allergy sub-stats
+        let s1 = 0, s2 = 0, s3 = 0, foodCount = 0;
+        filtered.forEach((item) => {
+          const sess = String(item.sessions || "");
+          if (sess.indexOf("09.00-12.00") !== -1) s1 += 1;
+          if (sess.indexOf("13.30-15.00") !== -1) s2 += 1;
+          if (sess.indexOf("17.00-21.30") !== -1) s3 += 1;
+          if (hasFoodNote(item.foodAllergy)) foodCount += 1;
+        });
+        $("statSession1").textContent = s1.toLocaleString("th-TH");
+        $("statSession2").textContent = s2.toLocaleString("th-TH");
+        $("statSession3").textContent = s3.toLocaleString("th-TH");
+        $("statFoodNote").textContent = foodCount.toLocaleString("th-TH");
+
+        const tbody = $("staffTableBody");
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="13" class="px-4 py-6 text-center text-gray-500">ไม่พบข้อมูลผู้ลงทะเบียน</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((item, idx) => {
+          const pKey = normalizePhoneDigits(item.phone);
+          const nKey = String(item.fullName || "").trim().toLowerCase().replace(/\s+/g, " ");
+          const dupPhone = pKey && phoneCounts[pKey] > 1;
+          const dupName = nKey && nameCounts[nKey] > 1;
+          const isDup = dupPhone || dupName;
+
+          const dupReasons = [];
+          if (dupName) dupReasons.push("ชื่อซ้ำ");
+          if (dupPhone) dupReasons.push("เบอร์ซ้ำ");
+
+          const dupBadge = isDup
+            ? ' <span class="inline-block ml-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">' +
+              escapeHtml(dupReasons.join("/")) +
+              '</span>'
+            : "";
+
+          const rowClass = isDup ? "bg-amber-50/70" : "";
+
+          return '<tr class="' + rowClass + '">' +
+            '<td class="px-3 py-2.5 text-gray-600">' + (idx + 1) + '</td>' +
+            '<td class="px-3 py-2.5 font-semibold text-gray-900">' + escapeHtml(item.fullName) + dupBadge + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.cohort) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.phone) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.lineId) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700 max-w-xs whitespace-normal">' + escapeHtml(item.sessions) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.foodAllergy) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-800">' + escapeHtml(item.regFeeStatus) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferDate) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferTime) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferLast4) + '</td>' +
+            '<td class="px-3 py-2.5 font-semibold text-forest-dark">' + Number(item.mealDonation || 0).toLocaleString("th-TH") + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700 max-w-xs whitespace-normal">' + escapeHtml(item.itemDonation) + '</td>' +
+          '</tr>';
+        }).join("");
+      }
+
+      // Staff-only sync: server checks the passcode before returning any rows
+      async function syncFromGoogleSheets() {
+        const msgEl = $("staffSyncMessage");
+        msgEl.textContent = "กำลังดึงข้อมูลล่าสุดจาก Google Sheets...";
+        try {
+          const data = await fetchStaffRows(staffPin);
+          if (data.status !== "success") {
+            if (data.code === "unauthorized" || data.code === "locked") {
+              lockStaff();
+              showNotice(data.message || "กรุณาเข้าสู่โหมดทีมงานใหม่");
+              return;
+            }
+            msgEl.textContent = data.message || "ดึงข้อมูลไม่สำเร็จ";
+            return;
+          }
+          recordsCache = (Array.isArray(data.rows) ? data.rows : []).map(normalizeRow);
+          updateStaffBadgeCount(recordsCache.length);
+          renderStaffTable();
+          msgEl.textContent = "อัปเดตข้อมูลล่าสุดแล้ว (" + recordsCache.length + " รายการ)";
+        } catch (err) {
+          msgEl.textContent = "ติดต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้ง";
+        }
+      }
+
+      function exportCsvUtf8Bom() {
+        const list = recordsCache;
+        if (list.length === 0) {
+          showNotice("ยังไม่มีข้อมูลสำหรับส่งออกไฟล์ CSV ครับ");
+          return;
+        }
+
+        const headers = [
+          "ลำดับ",
+          "ชื่อ-นามสกุล",
+          "รุ่น/สถานะ",
+          "โทรศัพท์",
+          "ไอดีไลน์",
+          "ช่วงเวลา",
+          "อาหารที่แพ้",
+          "สถานะโอน",
+          "วันที่โอน",
+          "เวลาที่โอน",
+          "เลข 4 ตัวท้ายบัญชี",
+          "ยอดบริจาค",
+          "บริจาคสิ่งของ"
+        ];
+
+        const lines = [headers.join(",")];
+        list.forEach((row, idx) => {
+          const cells = [
+            idx + 1,
+            row.fullName,
+            row.cohort,
+            "'" + row.phone,
+            row.lineId,
+            row.sessions,
+            row.foodAllergy,
+            row.regFeeStatus,
+            row.transferDate,
+            row.transferTime,
+            "'" + row.transferLast4,
+            row.mealDonation,
+            row.itemDonation
+          ].map((val) => {
+            let t = String(val ?? "");
+            if (/^[=+@]/.test(t) || /^-./.test(t)) t = "'" + t;
+            return '"' + t.replace(/"/g, '""') + '"';
+          });
+          lines.push(cells.join(","));
+        });
+
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "registration_reunion_2570.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showNotice("ส่งออกไฟล์ CSV (UTF-8 BOM) เรียบร้อยแล้วครับ");
+      }
+
+      function openStaffMode() {
+        if (isStaffUnlocked) {
+          $("registrationView").classList.add("hidden");
+          $("staffView").classList.remove("hidden");
+          updateScriptUrlBadge();
+          syncFromGoogleSheets({ silent: false });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        $("staffPinInput").value = "";
+        $("pinErrorMsg").classList.add("hidden");
+        $("pinModal").classList.remove("hidden");
+        setTimeout(() => $("staffPinInput").focus(), 60);
+      }
+
+      async function verifyPin() {
+        const entered = ($("staffPinInput").value || "").trim();
+        if (!entered) return;
+        const btn = $("btnConfirmPin");
+        const errEl = $("pinErrorMsg");
+        btn.disabled = true;
+        try {
+          const data = await fetchStaffRows(entered);
+          if (data.status === "success") {
+            isStaffUnlocked = true;
+            staffPin = entered;
+            recordsCache = (Array.isArray(data.rows) ? data.rows : []).map(normalizeRow);
+            $("pinModal").classList.add("hidden");
+            $("registrationView").classList.add("hidden");
+            $("staffView").classList.remove("hidden");
+            updateScriptUrlBadge();
+            updateStaffBadgeCount(recordsCache.length);
+            renderStaffTable();
+            $("staffSyncMessage").textContent = "อัปเดตข้อมูลล่าสุดแล้ว (" + recordsCache.length + " รายการ)";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            errEl.textContent = data.message || "รหัสไม่ถูกต้อง";
+            errEl.classList.remove("hidden");
+            $("staffPinInput").focus();
+          }
+        } catch (err) {
+          errEl.textContent = "ติดต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่";
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        (function () {
+          const now = new Date();
+          const iso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+          $("transferDate").max = iso;
+        })();
+        updateScriptUrlBadge();
+        updateFeeSummary();
+        updatePaymentGuidance();
+
+
+        $("btnCloseNotice").addEventListener("click", hideNotice);
+        $("noticeModal").addEventListener("click", (e) => {
+          if (e.target === $("noticeModal")) hideNotice();
+        });
+
+        $("tabBtn1").addEventListener("click", () => goToStep(1));
+        $("tabBtn2").addEventListener("click", () => {
+          if (currentStep === 1 && !validateStep1()) return;
+          goToStep(2);
+        });
+        $("tabBtn3").addEventListener("click", () => {
+          if (currentStep === 1 && !validateStep1()) return;
+          if (currentStep === 2 && !validateStep2()) return;
+          updateFeeSummary();
+          updatePreReviewBox();
+          goToStep(3);
+        });
+
+        $("toStep2").addEventListener("click", () => {
+          if (validateStep1()) goToStep(2);
+        });
+        $("backToStep1").addEventListener("click", () => goToStep(1));
+        $("toStep3").addEventListener("click", () => {
+          if (validateStep2()) {
+            updateFeeSummary();
+            updatePreReviewBox();
+            goToStep(3);
+          }
+        });
+        $("backToStep2").addEventListener("click", () => goToStep(2));
+
+        document.querySelectorAll('input[name="regFeeStatus"]').forEach((radio) => {
+          radio.addEventListener("change", updatePaymentGuidance);
+        });
+
+        document.querySelectorAll('input[name="mealDonationChoice"]').forEach((radio) => {
+          radio.addEventListener("change", () => {
+            const isYes = isDonationChoiceYes();
+            $("mealDonationAmountWrap").classList.toggle("hidden", !isYes);
+            if (!isYes) $("mealDonationAmount").value = "0";
+            updateFeeSummary();
+          });
+        });
+        $("mealDonationAmount").addEventListener("input", updateFeeSummary);
+        document.querySelectorAll('input[name="itemDonation"]').forEach((radio) => {
+          radio.addEventListener("change", updatePreReviewBox);
+        });
+
+        $("btnCopyAcct").addEventListener("click", () => {
+          const acct = $("accountNumber").textContent.trim();
+          copyText(acct, "คัดลอกเลขที่บัญชี " + acct + " แล้วครับ");
+        });
+
+        $("btnCopyAddr").addEventListener("click", () => {
+          const addr = [
+            "จัดส่งถึง: คุณกนกวรรณ (น้องเดียร์)",
+            "ภาควิชาจิตวิทยา คณะมนุษยศาสตร์ มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย เลขที่ 79 หมู่ที่ 1 ถนนพหลโยธิน หลักกิโลเมตรที่ 55 ตำบลลำไทร อำเภอวังน้อย จังหวัดพระนครศรีอยุธยา 13170",
+            "(ภายใน 22 มกราคม 2570)"
+          ].join("\n");
+          copyText(addr, "คัดลอกที่อยู่จัดส่งเรียบร้อยแล้วครับ");
+        });
+
+        $("btnSubmitForm").addEventListener("click", async function () {
+          const errEl = $("step3Error");
+          if (!validateStep1()) {
+            goToStep(1);
+            return;
+          }
+          if (!validateStep2()) {
+            goToStep(2);
+            return;
+          }
+          if (!$("pdpaConsent").checked) {
+            errEl.textContent = "กรุณาติ๊กยินยอมการคุ้มครองข้อมูลส่วนบุคคล (PDPA) ก่อนยืนยันการลงทะเบียนครับ";
+            errEl.classList.remove("hidden");
+            return;
+          }
+          errEl.classList.add("hidden");
+
+          // Refresh pre-review values and hide #step3NavActions immediately upon confirmation
+          updatePreReviewBox();
+          $("step3NavActions").classList.add("hidden");
+
+          const payload = buildPayload();
+          if (!pendingSubmissionId) pendingSubmissionId = newSubmissionId();
+          payload.submissionId = pendingSubmissionId;
+          const submitBtn = $("btnSubmitForm");
+          submitBtn.disabled = true;
+          submitBtn.textContent = "กำลังบันทึกข้อมูล...";
+
+
+          try {
+            const statusResult = await sendRegistrationPost(payload);
+            if (statusResult.mode === "readable_ok") pendingSubmissionId = "";
+            showConfirmationCard(payload, statusResult);
+          } catch (err) {
+            console.warn("Registration POST failed, saved locally:", err);
+            showConfirmationCard(payload, { mode: "local_only" });
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "ยืนยันการลงทะเบียน";
+          }
+        });
+
+        $("btnNewRegistration").addEventListener("click", resetFormForNextPerson);
+
+        $("btnOpenStaff").addEventListener("click", openStaffMode);
+        $("btnCancelPin").addEventListener("click", () => $("pinModal").classList.add("hidden"));
+        $("btnConfirmPin").addEventListener("click", verifyPin);
+        $("staffPinInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            verifyPin();
+          }
+        });
+
+        $("btnSaveScriptUrl").addEventListener("click", () => {
+          if (saveScriptUrl($("scriptUrlInput").value)) {
+            syncFromGoogleSheets({ silent: false });
+          }
+        });
+        $("btnSyncSheets").addEventListener("click", () => syncFromGoogleSheets({ silent: false }));
+        $("btnExportCsv").addEventListener("click", exportCsvUtf8Bom);
+        $("staffSearch").addEventListener("input", renderStaffTable);
+        $("btnExitStaff").addEventListener("click", () => {
+          lockStaff();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
