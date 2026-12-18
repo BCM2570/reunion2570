@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ฟอร์มลงทะเบียนงานคืนสู่เหย้า ชพจ.มจร. 2570</title>
   <!-- Tailwind CSS CDN for responsive layout -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="referrer" content="no-referrer" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Thai typography fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -394,7 +395,7 @@
               </div>
             </div>
             <p class="text-xs text-gray-500">
-              * รองรับไฟล์รูปภาพ (JPG, PNG) ขนาดไม่เกิน 5 MB • หากไม่สะดวกแนบ สามารถกดข้ามหรือส่งรูปสลิปให้ทีมงานทางไลน์ชมรมแทนได้ครับ
+              * รองรับไฟล์รูปภาพ (JPG, PNG) ขนาดไม่เกิน 10 MB (ระบบย่อรูปและลบข้อมูลพิกัดในรูปให้อัตโนมัติ) • หากไม่สะดวกแนบ สามารถกดข้ามหรือส่งรูปสลิปให้ทีมงานทางไลน์ชมรมแทนได้ครับ
             </p>
           </div>
         </div>
@@ -732,7 +733,7 @@
       "use strict";
 
       // Configuration constants
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqwJ-vM2v22_VfET_7lo-_YN7bcUaUYV8TmPmitP9r5tPU7CJEjaWS8ubL_KSCbHo/exec";
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl8HfeOP1x3fpbSj5XBJQ2zTMeIoiYnJNRiscTl0_bvLp8xJfoYnuDFDKsj8holxHHQQ/exec";
       const BASE_FEE = 700;
       const EVENING_SESSION_VALUE = "17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา";
 
@@ -1498,21 +1499,38 @@
             e.target.value = "";
             return;
           }
-          if (file.size > 5 * 1024 * 1024) {
-            showNotice("ขนาดไฟล์รูปภาพต้องไม่เกิน 5 MB ครับ");
+          if (file.size > 10 * 1024 * 1024) {
+            showNotice("ขนาดไฟล์รูปภาพต้องไม่เกิน 10 MB ครับ");
             e.target.value = "";
             return;
           }
           const reader = new FileReader();
           reader.onload = function (evt) {
-            const dataUrl = String(evt.target.result || "");
-            const parts = dataUrl.split(",");
-            selectedSlipBase64 = parts.length > 1 ? parts[1] : "";
-            selectedSlipMimeType = file.type;
-            selectedSlipName = file.name;
-            $("slipPreviewImg").src = dataUrl;
-            $("slipFileName").textContent = file.name;
-            $("slipPreviewWrap").classList.remove("hidden");
+            const srcUrl = String(evt.target.result || "");
+            const img = new Image();
+            img.onload = function () {
+              // Re-draw on a canvas: shrinks the file and drops EXIF data such as GPS location
+              const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+              const c = document.createElement("canvas");
+              c.width = Math.max(1, Math.round(img.width * scale));
+              c.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = c.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, c.width, c.height);
+              ctx.drawImage(img, 0, 0, c.width, c.height);
+              const dataUrl = c.toDataURL("image/jpeg", 0.82);
+              selectedSlipBase64 = dataUrl.split(",")[1] || "";
+              selectedSlipMimeType = "image/jpeg";
+              selectedSlipName = "slip.jpg";
+              $("slipPreviewImg").src = dataUrl;
+              $("slipFileName").textContent = "รูปสลิป (ย่อขนาดแล้ว)";
+              $("slipPreviewWrap").classList.remove("hidden");
+            };
+            img.onerror = function () {
+              showNotice("ไม่สามารถอ่านรูปนี้ได้ กรุณาใช้ไฟล์ JPG/PNG หรือส่งสลิปให้ทีมงานทางไลน์แทนครับ");
+              e.target.value = "";
+            };
+            img.src = srcUrl;
           };
           reader.readAsDataURL(file);
         });
